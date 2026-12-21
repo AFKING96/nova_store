@@ -47,18 +47,29 @@ window.NovaLang = (function () {
       if (value) el.setAttribute('aria-label', value);
     });
 
-    // Update language toggle buttons
+    // Upgrade & sync segmented EN / AR language pill buttons
     document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
-      const labelEl = btn.querySelector('span');
-      if (labelEl) {
-        labelEl.textContent = t('lang_switch_label');
+      const enOpt = btn.querySelector('[data-lang-opt="en"]');
+      const arOpt = btn.querySelector('[data-lang-opt="ar"]');
+      if (enOpt && arOpt) {
+        enOpt.classList.toggle('is-active', lang === 'en');
+        arOpt.classList.toggle('is-active', lang === 'ar');
       } else {
-        btn.textContent = t('lang_switch_label');
+        const labelEl = btn.querySelector('span');
+        if (labelEl) {
+          labelEl.textContent = t('lang_switch_label');
+        } else {
+          btn.textContent = t('lang_switch_label');
+        }
       }
-      btn.setAttribute('aria-label', lang === 'en' ? 'Switch language to Arabic' : 'التبديل إلى اللغة الإنجليزية');
+      btn.setAttribute(
+        'aria-label',
+        lang === 'en' ? 'Switch language to Arabic' : 'التبديل إلى اللغة الإنجليزية'
+      );
+      btn.setAttribute('title', lang === 'en' ? 'Switch to العربية' : 'Switch to English');
     });
 
-    // Notify other modules (products, cart, auth header)
+    // Notify other modules (products, cart, auth header, audio status)
     document.dispatchEvent(new CustomEvent('nova:langchange', { detail: { lang } }));
   }
 
@@ -75,6 +86,18 @@ window.NovaLang = (function () {
   function init() {
     applyTranslations();
     document.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-lang-opt]');
+      if (opt && opt.closest('[data-lang-toggle]')) {
+        e.preventDefault();
+        const chosen = opt.getAttribute('data-lang-opt');
+        if (chosen && chosen !== getLang()) {
+          setLang(chosen);
+        } else {
+          toggleLang();
+        }
+        return;
+      }
+
       const trigger = e.target.closest('[data-lang-toggle]');
       if (trigger) {
         e.preventDefault();

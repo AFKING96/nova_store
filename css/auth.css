@@ -32,6 +32,10 @@
   color: #FFFFFF;
 }
 
+.auth-aside .brand-logo .accent {
+  color: var(--color-accent);
+}
+
 .auth-aside h2 {
   font-size: 1.85rem;
   font-weight: 800;

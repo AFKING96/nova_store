@@ -17,7 +17,6 @@
   <header class="site-header">
     <div class="container nav-wrapper">
       <a href="index.html" class="brand-logo" aria-label="NOVA STORE Home">
-        <span class="brand-mark" aria-hidden="true">N</span>
         <span>NOVA <span class="accent">STORE</span></span>
       </a>
 
@@ -30,8 +29,11 @@
 
       <div class="nav-actions">
         <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>العربية</span>
+          <svg class="lang-toggle-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-pill-track" aria-hidden="true">
+            <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+            <span class="lang-opt" data-lang-opt="ar">العربية</span>
+          </span>
         </button>
 
         <button type="button" class="cart-btn" data-cart-open data-i18n-aria="nav_cart" aria-label="Shopping Cart">
@@ -68,6 +70,16 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-1"></span>
+        <span class="ambient-orb ambient-orb-2"></span>
+        <span class="ambient-orb ambient-orb-3"></span>
+        <span class="ambient-particle"></span>
+        <span class="ambient-particle"></span>
+        <span class="ambient-particle"></span>
+        <span class="ambient-particle"></span>
+      </div>
+
       <div class="container hero-grid">
         <div class="reveal">
           <span class="hero-badge" data-i18n="hero_badge">Next-Gen Essentials • 2026 Collection</span>
@@ -84,32 +96,24 @@
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <strong data-i18n="hero_stat_products">12+ Flagship Items</strong>
+              <strong data-count-to="12" data-count-suffix="+">12+</strong>
               <span data-i18n="hero_stat_products_sub">Curated tech lineup</span>
             </div>
             <div class="hero-stat">
-              <strong data-i18n="hero_stat_customers">25K+ Customers</strong>
+              <strong data-count-to="25" data-count-suffix="K+">25K+</strong>
               <span data-i18n="hero_stat_customers_sub">Trusted worldwide</span>
             </div>
             <div class="hero-stat">
-              <strong data-i18n="hero_stat_rating">4.9 / 5 Rating</strong>
+              <strong data-count-to="4.9" data-count-decimals="1" data-count-suffix=" / 5">4.9 / 5</strong>
               <span data-i18n="hero_stat_rating_sub">Verified satisfaction</span>
             </div>
           </div>
         </div>
 
         <div class="hero-media reveal">
-          <div class="hero-image-frame">
-            <img src="assets/images/hero-banner.jpg" alt="NOVA STORE wireless over-ear headphones and titanium smartwatch with ambient blue studio lighting">
-          </div>
-          <div class="hero-floating-card">
-            <div class="hero-floating-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div>
-              <strong data-i18n="hero_float_title">2-Year Official Warranty</strong>
-              <span data-i18n="hero_float_sub">Free express shipping over $99</span>
-            </div>
+          <span class="hero-glow-halo" aria-hidden="true"></span>
+          <div class="hero-product-stage">
+            <img src="assets/images/hero-banner.jpg" alt="NOVA STORE wireless over-ear headphones and titanium smartwatch floating with ambient electric blue lighting">
           </div>
         </div>
       </div>
@@ -118,7 +122,7 @@
     <!-- Featured Products -->
     <section class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <span class="eyebrow" data-i18n="featured_eyebrow">Featured Collection</span>
             <h2 class="section-title" data-i18n="featured_title">Engineered to stand out</h2>
@@ -126,20 +130,20 @@
           </div>
           <a href="pages/products.html" class="btn btn-outline" data-i18n="view_all_products">View All Products</a>
         </div>
-        <div class="grid-4" id="featured-products-grid"></div>
+        <div class="grid-4" id="featured-products-grid" data-reveal data-reveal-delay="80"></div>
       </div>
     </section>
 
     <!-- Product Categories -->
     <section class="section section-alt">
       <div class="container">
-        <div class="section-header-center">
+        <div class="section-header-center" data-reveal>
           <span class="eyebrow" data-i18n="categories_eyebrow">Shop by Category</span>
           <h2 class="section-title" data-i18n="categories_title">Explore our ecosystem</h2>
           <p class="section-subtitle" data-i18n="categories_subtitle">Find precision gear tailored to your listening, work, and mobile setup.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3" data-reveal data-reveal-delay="80">
           <a href="pages/products.html?category=headphones" class="category-card">
             <span class="category-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
@@ -194,28 +198,36 @@
     <!-- Promotional Video & Audio Preview Section -->
     <section class="section section-dark" id="media-showcase">
       <div class="container">
-        <div class="section-header-center">
+        <div class="section-header-center" data-reveal>
           <span class="eyebrow" data-i18n="media_eyebrow">See &amp; Hear NOVA</span>
           <h2 class="section-title" data-i18n="media_title">Experience the sound &amp; design</h2>
-          <p class="section-subtitle" data-i18n="media_subtitle">Watch our product showcase film and preview our acoustic tuning directly in your browser.</p>
+          <p class="section-subtitle" data-i18n="media_subtitle">Watch our product showcase film and listen to the official studio voice-over directly in your browser.</p>
         </div>
 
-        <div class="media-grid">
+        <div class="media-grid" data-reveal="scale" data-reveal-delay="100">
           <figure class="video-card">
-            <video controls preload="metadata" poster="assets/images/hero-banner.jpg">
-              <source src="assets/videos/nova-promo.mp4" type="video/mp4">
-              Your browser does not support HTML5 video playback.
-            </video>
-            <figcaption style="padding: 12px 8px 4px; color: #CBD5E1; font-size: 0.9rem;" data-i18n="video_caption">
-              NOVA STORE — 2026 Collection Promotional Showcase
+            <div class="video-stage">
+              <video id="nova-promo-video" controls preload="metadata" poster="assets/images/hero-banner.jpg">
+                <source src="assets/videos/nova-promo.mp4" type="video/mp4">
+                Your browser does not support HTML5 video playback.
+              </video>
+              <div class="video-play-overlay" id="video-play-overlay">
+                <button type="button" class="video-play-trigger" id="video-play-trigger" data-i18n-aria="video_play_label" aria-label="Play promotional video">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+              </div>
+            </div>
+            <figcaption class="video-caption-bar">
+              <span data-i18n="video_caption">NOVA STORE — 2026 Collection Promotional Showcase</span>
+              <span class="video-caption-badge" data-i18n="video_badge">HD Studio Film</span>
             </figcaption>
           </figure>
 
           <div class="audio-card" id="nova-audio-card">
             <div>
-              <span class="badge badge-blue" data-i18n="audio_badge">Hi-Res Acoustic Preview</span>
-              <h3 style="margin-top: 14px;" data-i18n="audio_title">NOVA Signature Sound Demo</h3>
-              <p style="margin-top: 8px;" data-i18n="audio_desc">Press play to hear a warm ambient soundscape demonstrating balanced lows, clean mids, and crisp highs.</p>
+              <span class="badge badge-blue" data-i18n="audio_badge">Studio Voice-Over Preview</span>
+              <h3 style="margin-top: 14px;" data-i18n="audio_title">NOVA Brand Narration</h3>
+              <p class="audio-desc" style="margin-top: 8px;" data-i18n="audio_desc">Press play to hear our commercial voice-over and ambient soundscape mixed in stereo.</p>
               <div class="audio-visual" aria-hidden="true">
                 <span class="wave-bar"></span>
                 <span class="wave-bar"></span>
@@ -229,14 +241,37 @@
                 <span class="wave-bar"></span>
               </div>
             </div>
-            <div>
-              <audio id="nova-audio-player" controls preload="metadata">
+
+            <div class="custom-audio-controls">
+              <audio id="nova-audio-player" preload="metadata">
                 <source src="assets/audio/nova-audio-preview.mp3" type="audio/mpeg">
                 Your browser does not support HTML5 audio playback.
               </audio>
-              <p id="nova-audio-status" style="margin-top: 10px; font-size: 0.8rem; color: #94A3B8;" data-i18n="audio_status_idle">
-                Ready to play • Local stereo MP3 demo
-              </p>
+
+              <div class="audio-controls-row">
+                <button type="button" class="audio-play-btn" id="audio-play-btn" data-i18n-aria="audio_play_aria" aria-label="Play or pause audio">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <div class="audio-progress-wrap">
+                  <input type="range" id="audio-seek-range" class="audio-range" min="0" max="100" step="0.1" value="0" data-i18n-aria="audio_seek_aria" aria-label="Audio playback progress">
+                  <div class="audio-time-row">
+                    <span id="audio-current-time">0:00</span>
+                    <span id="audio-duration-time">0:24</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-volume-row">
+                <span id="nova-audio-status" class="audio-status-text" data-i18n="audio_status_idle">
+                  Ready to play • Studio narration + ambient bed
+                </span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button type="button" class="audio-mute-btn" id="audio-mute-btn" data-i18n-aria="audio_mute_aria" aria-label="Mute or unmute audio">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input type="range" id="audio-volume-range" class="audio-range audio-volume-slider" min="0" max="1" step="0.05" value="1" data-i18n-aria="audio_volume_aria" aria-label="Audio volume">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -246,13 +281,13 @@
     <!-- Why Choose NOVA -->
     <section class="section">
       <div class="container">
-        <div class="section-header-center">
+        <div class="section-header-center" data-reveal>
           <span class="eyebrow" data-i18n="why_eyebrow">Why Choose NOVA</span>
           <h2 class="section-title" data-i18n="why_title">Built on trust and craft</h2>
           <p class="section-subtitle" data-i18n="why_subtitle">Every product balances premium materials, reliable engineering, and clean minimalism.</p>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-4" data-reveal data-reveal-delay="80">
           <div class="feature-card">
             <span class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -288,7 +323,7 @@
     <!-- Customer Benefits Strip -->
     <section class="section-sm section-alt">
       <div class="container">
-        <div class="benefits-strip">
+        <div class="benefits-strip" data-reveal>
           <div class="benefit-item">
             <span class="feature-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -332,17 +367,31 @@
     <!-- Newsletter Subscription -->
     <section class="section">
       <div class="container">
-        <div class="newsletter-box">
+        <div class="newsletter-box" data-reveal="scale">
           <div>
             <h2 data-i18n="newsletter_title">Join the NOVA Dispatch</h2>
             <p data-i18n="newsletter_desc">Get early access to product launches, minimalist desk setups, and exclusive seasonal drops.</p>
           </div>
-          <form class="newsletter-form" id="newsletter-form" novalidate>
-            <label for="newsletter-email" class="sr-only" data-i18n="label_email">Email Address</label>
-            <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Enter your email address" required>
-            <button type="submit" class="btn btn-primary" data-i18n="newsletter_btn">Subscribe</button>
-            <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
-          </form>
+          <div class="newsletter-form-area">
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only" data-i18n="label_email">Email Address</label>
+              <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Enter your email address" required>
+              <button type="submit" class="btn btn-primary" data-i18n="newsletter_btn">Subscribe</button>
+              <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+            </form>
+
+            <div class="newsletter-success-card" id="newsletter-success-card" role="status" aria-live="polite">
+              <div class="success-check-circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <h3 data-i18n="newsletter_success">Thank you for joining NOVA Dispatch!</h3>
+              <p data-i18n="newsletter_success_sub">You're now part of our community. Stay tuned for the latest innovations.</p>
+              <span class="newsletter-success-note" data-i18n="newsletter_demo_note">Frontend academic demo — saved locally only, no real email sent.</span>
+              <button type="button" class="newsletter-reset-btn" id="newsletter-reset-btn" data-i18n="newsletter_another_btn">Subscribe another email</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -354,7 +403,6 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="brand-logo">
-            <span class="brand-mark" aria-hidden="true">N</span>
             <span>NOVA <span class="accent">STORE</span></span>
           </a>
           <p data-i18n="footer_desc">Premium minimalist technology and electronic accessories built for modern creators, students, and professionals.</p>

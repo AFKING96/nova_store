@@ -127,8 +127,8 @@ You can run NOVA STORE in either of two ways:
 All media assets are **stored locally inside `assets/`** so they load reliably offline with zero external CDN failures or copyright restrictions:
 
 - **Images (`assets/images/`):** 14 custom studio product and lifestyle images generated specifically for NOVA STORE (`hero-banner.jpg`, `about-studio.jpg`, and 12 individual product photographs).
-- **Audio (`assets/audio/nova-audio-preview.mp3`):** Original 16-second stereo ambient soundscape synthesized procedurally using Python and encoded with FFmpeg (192 kbps MP3).
-- **Video (`assets/videos/nova-promo.mp4`):** Original 18-second 1280×720 H.264/AAC promotional showcase film created with FFmpeg combining NOVA STORE studio photography, smooth Ken Burns motion, crossfade transitions, and the ambient audio track.
+- **Audio (`assets/audio/nova-audio-preview.mp3`):** 24-second studio voice-over narration (`edge-tts`, `en-US-ChristopherNeural`) mixed over our custom ambient stereo pad bed using FFmpeg (192 kbps MP3).
+- **Video (`assets/videos/nova-promo.mp4`):** 24-second 1280×720 H.264/AAC promotional showcase film created with FFmpeg combining NOVA STORE studio photography, smooth Ken Burns motion, crossfade transitions, and the synced brand voice-over narration.
 - **Icons (`assets/icons/favicon.svg`):** Custom inline vector brand icon.
 
 *(Typography loads `Inter` and `Cairo` from Google Fonts with clean system font fallbacks if offline.)*
@@ -140,5 +140,6 @@ All media assets are **stored locally inside `assets/`** so they load reliably o
 - No backend server, database, or real payment gateway.
 - Authentication passwords are stored in plain text inside browser `localStorage` strictly for academic demonstration and **must not** be used in production.
 - Contact form submissions and newsletter sign-ups are validated and stored locally rather than transmitted via email.
-#   n o v a _ s t o r e  
+#   n o v a _ s t o r e 
+ 
  

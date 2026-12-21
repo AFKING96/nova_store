@@ -1,10 +1,11 @@
 /* ==========================================================================
-   NOVA STORE — Shopping Cart Module (LocalStorage + Slide-Out Drawer)
+   NOVA STORE — Shopping Cart Module (LocalStorage + Premium Slide-Out Drawer)
    ========================================================================== */
 
 window.NovaCart = (function () {
   const STORAGE_KEY = 'nova_store_cart';
   const BASE_PATH = window.location.pathname.replace(/\\/g, '/').includes('/pages/') ? '../' : '';
+  let lastCount = null;
 
   function readCart() {
     try {
@@ -18,7 +19,7 @@ window.NovaCart = (function () {
 
   function saveCart(items) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    updateBadges(items);
+    updateBadges(items, true);
     renderDrawer(items);
   }
 
@@ -85,9 +86,7 @@ window.NovaCart = (function () {
 
     const nextQty = items[idx].qty + delta;
     if (nextQty <= 0) {
-      items.splice(idx, 1);
-      saveCart(items);
-      showToast(window.NovaLang ? window.NovaLang.t('cart_removed_toast') : 'Item removed.', 'info');
+      removeItemAnimated(productId);
       return;
     }
 
@@ -95,10 +94,20 @@ window.NovaCart = (function () {
     saveCart(items);
   }
 
-  function removeItem(productId) {
-    const items = readCart().filter((i) => Number(i.id) !== Number(productId));
-    saveCart(items);
-    showToast(window.NovaLang ? window.NovaLang.t('cart_removed_toast') : 'Item removed.', 'info');
+  function removeItemAnimated(productId) {
+    const row = document.querySelector(`.cart-item[data-item-id="${productId}"]`);
+    const finish = () => {
+      const items = readCart().filter((i) => Number(i.id) !== Number(productId));
+      saveCart(items);
+      showToast(window.NovaLang ? window.NovaLang.t('cart_removed_toast') : 'Item removed.', 'info');
+    };
+
+    if (row) {
+      row.classList.add('is-removing');
+      setTimeout(finish, 210);
+    } else {
+      finish();
+    }
   }
 
   function clearCart() {
@@ -106,12 +115,28 @@ window.NovaCart = (function () {
     showToast(window.NovaLang ? window.NovaLang.t('cart_cleared_toast') : 'Cart cleared.', 'info');
   }
 
-  function updateBadges(items = readCart()) {
+  function updateBadges(items = readCart(), animate = false) {
     const count = getTotalCount(items);
+    const shouldPop = animate && lastCount !== null && count !== lastCount;
+    lastCount = count;
+
     document.querySelectorAll('[data-cart-count]').forEach((el) => {
       el.textContent = String(count);
       el.setAttribute('aria-label', `${count} items in cart`);
+      if (shouldPop) {
+        el.classList.remove('pop');
+        // Trigger reflow to restart pop animation cleanly
+        void el.offsetWidth;
+        el.classList.add('pop');
+      }
     });
+
+    const pill = document.getElementById('cart-drawer-count-pill');
+    if (pill) {
+      const label = window.NovaLang ? window.NovaLang.t('cart_items_label') : 'items';
+      pill.textContent = `${count} ${label}`;
+      pill.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
   }
 
   function ensureDrawerMarkup() {
@@ -130,7 +155,10 @@ window.NovaCart = (function () {
 
     drawer.innerHTML = `
       <div class="cart-drawer-header">
-        <h2 id="cart-drawer-title" data-i18n="cart_title">Your Cart</h2>
+        <div class="cart-drawer-title-group">
+          <h2 id="cart-drawer-title" data-i18n="cart_title">Your Cart</h2>
+          <span class="cart-drawer-pill" id="cart-drawer-count-pill"></span>
+        </div>
         <button type="button" class="icon-close-btn" id="cart-close-btn" aria-label="Close cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -162,7 +190,13 @@ window.NovaCart = (function () {
     const t = (key) => (window.NovaLang ? window.NovaLang.t(key) : key);
     if (title) title.textContent = t('cart_title');
 
-    // Filter out any unknown ids safely
+    const pill = document.getElementById('cart-drawer-count-pill');
+    const count = getTotalCount(items);
+    if (pill) {
+      pill.textContent = `${count} ${t('cart_items_label')}`;
+      pill.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+
     const validItems = items
       .map((entry) => ({ entry, product: getProductById(entry.id) }))
       .filter((pair) => pair.product !== null);
@@ -170,10 +204,12 @@ window.NovaCart = (function () {
     if (validItems.length === 0) {
       body.innerHTML = `
         <div class="cart-empty">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
+          <div class="cart-empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
           <h3>${t('cart_empty_title')}</h3>
           <p>${t('cart_empty_desc')}</p>
           <a href="${BASE_PATH}pages/products.html" class="btn btn-primary btn-sm">${t('cart_browse_btn')}</a>
@@ -193,12 +229,17 @@ window.NovaCart = (function () {
         subtotal += lineTotal;
         const name = lang === 'ar' ? product.name_ar : product.name_en;
         return `
-          <div class="cart-item">
+          <div class="cart-item" data-item-id="${product.id}">
             <img src="${BASE_PATH}${product.image}" alt="${name}" loading="lazy">
             <div class="cart-item-info">
               <div class="cart-item-top">
-                <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" class="cart-item-name">${name}</a>
-                <button type="button" class="cart-remove-btn" data-cart-remove="${product.id}">${t('cart_remove')}</button>
+                <div>
+                  <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" class="cart-item-name">${name}</a>
+                  <div class="cart-item-unit">${formatMoney(product.price)} ${t('cart_unit_each')}</div>
+                </div>
+                <button type="button" class="cart-remove-btn" data-cart-remove="${product.id}" aria-label="${t('cart_remove')} ${name}" title="${t('cart_remove')}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                </button>
               </div>
               <div class="cart-item-bottom">
                 <div class="cart-qty-mini">
@@ -230,9 +271,12 @@ window.NovaCart = (function () {
         <span>${t('cart_total')}</span>
         <span>${formatMoney(total)}</span>
       </div>
-      <div style="display:flex; gap:8px; flex-direction:column;">
+      <div class="cart-footer-actions">
         <button type="button" class="btn btn-primary btn-block" id="cart-checkout-btn">${t('cart_checkout_btn')}</button>
-        <button type="button" class="btn btn-outline btn-sm btn-block" id="cart-clear-btn">${t('cart_clear_btn')}</button>
+        <div class="cart-footer-secondary">
+          <button type="button" class="btn btn-outline btn-sm" id="cart-continue-btn">${t('cart_continue_btn')}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="cart-clear-btn">${t('cart_clear_btn')}</button>
+        </div>
       </div>
       <p class="cart-demo-note">${t('cart_demo_note')}</p>
     `;
@@ -240,6 +284,7 @@ window.NovaCart = (function () {
     footer.querySelector('#cart-checkout-btn').addEventListener('click', () => {
       showToast(t('cart_checkout_toast'), 'info');
     });
+    footer.querySelector('#cart-continue-btn').addEventListener('click', closeDrawer);
     footer.querySelector('#cart-clear-btn').addEventListener('click', clearCart);
   }
 
@@ -249,6 +294,8 @@ window.NovaCart = (function () {
     document.getElementById('cart-overlay').classList.add('open');
     document.getElementById('cart-drawer').classList.add('open');
     document.body.style.overflow = 'hidden';
+    const closeBtn = document.getElementById('cart-close-btn');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeDrawer() {
@@ -261,7 +308,7 @@ window.NovaCart = (function () {
 
   function init() {
     ensureDrawerMarkup();
-    updateBadges();
+    updateBadges(readCart(), false);
     renderDrawer();
 
     document.addEventListener('click', (e) => {
@@ -295,7 +342,7 @@ window.NovaCart = (function () {
 
       const remBtn = e.target.closest('[data-cart-remove]');
       if (remBtn) {
-        removeItem(remBtn.getAttribute('data-cart-remove'));
+        removeItemAnimated(remBtn.getAttribute('data-cart-remove'));
       }
     });
 
@@ -308,7 +355,7 @@ window.NovaCart = (function () {
     init,
     addItem,
     updateQty,
-    removeItem,
+    removeItem: removeItemAnimated,
     clearCart,
     openDrawer,
     closeDrawer,

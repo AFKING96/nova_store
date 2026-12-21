@@ -49,9 +49,12 @@
     justify-content: center;
   }
 
-  .hero-floating-card {
-    inset-inline-start: 16px;
-    bottom: -14px;
+  .hero-media {
+    min-height: 260px;
+  }
+
+  .hero-product-stage {
+    max-width: 520px;
   }
 
   .media-grid,
@@ -107,10 +110,8 @@
     gap: 20px;
   }
 
-  .hero-floating-card {
-    position: static;
-    margin-top: 16px;
-    justify-content: center;
+  .hero-media {
+    min-height: 220px;
   }
 
   .grid-2,
@@ -161,16 +162,18 @@
 }
 
 /* Compact Mobile */
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   .brand-logo {
-    font-size: 1.08rem;
-  }
-
-  .lang-toggle span {
-    display: none;
+    font-size: 1.06rem;
   }
 
   .lang-toggle {
-    padding: 0 10px;
+    padding: 3px 4px 3px 8px;
+    gap: 4px;
+  }
+
+  .lang-opt {
+    padding: 3px 7px;
+    font-size: 0.72rem;
   }
 }
