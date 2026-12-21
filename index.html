@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA STORE — Premium Technology &amp; Accessories</title>
+  <meta name="description" content="NOVA STORE offers minimalist wireless headphones, smart watches, mechanical keyboards, mice, speakers, and phone accessories.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="sr-only" data-i18n="skip_to_content">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo" aria-label="NOVA STORE Home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NOVA <span class="accent">STORE</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="pages/products.html" class="nav-link" data-i18n="nav_products">Products</a>
+        <a href="pages/about.html" class="nav-link" data-i18n="nav_about">About Us</a>
+        <a href="pages/contact.html" class="nav-link" data-i18n="nav_contact">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>العربية</span>
+        </button>
+
+        <button type="button" class="cart-btn" data-cart-open data-i18n-aria="nav_cart" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+
+        <div class="nav-auth-links" data-auth-slot>
+          <a href="pages/signin.html" class="btn btn-outline btn-sm" data-i18n="nav_signin">Sign In</a>
+          <a href="pages/signup.html" class="btn btn-primary btn-sm" data-i18n="nav_signup">Sign Up</a>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="open_menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+      <a href="pages/products.html" data-i18n="nav_products">Products</a>
+      <a href="pages/about.html" data-i18n="nav_about">About Us</a>
+      <a href="pages/contact.html" data-i18n="nav_contact">Contact Us</a>
+    </div>
+    <div class="mobile-nav-auth" data-auth-slot>
+      <a href="pages/signin.html" class="btn btn-outline btn-sm" data-i18n="nav_signin">Sign In</a>
+      <a href="pages/signup.html" class="btn btn-primary btn-sm" data-i18n="nav_signup">Sign Up</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="hero-badge" data-i18n="hero_badge">Next-Gen Essentials • 2026 Collection</span>
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">Precision Tech.</span><br>
+            <span class="text-gradient" data-i18n="hero_title_2">Designed for Every Day.</span>
+          </h1>
+          <p class="hero-description" data-i18n="hero_desc">
+            Discover minimalist audio, smart wearables, and workspace accessories crafted for clarity, speed, and timeless performance.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/products.html" class="btn btn-primary btn-lg" data-i18n="hero_cta_shop">Shop Now</a>
+            <a href="pages/about.html" class="btn btn-ghost-light btn-lg" data-i18n="hero_cta_about">Our Story</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong data-i18n="hero_stat_products">12+ Flagship Items</strong>
+              <span data-i18n="hero_stat_products_sub">Curated tech lineup</span>
+            </div>
+            <div class="hero-stat">
+              <strong data-i18n="hero_stat_customers">25K+ Customers</strong>
+              <span data-i18n="hero_stat_customers_sub">Trusted worldwide</span>
+            </div>
+            <div class="hero-stat">
+              <strong data-i18n="hero_stat_rating">4.9 / 5 Rating</strong>
+              <span data-i18n="hero_stat_rating_sub">Verified satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image-frame">
+            <img src="assets/images/hero-banner.jpg" alt="NOVA STORE wireless over-ear headphones and titanium smartwatch with ambient blue studio lighting">
+          </div>
+          <div class="hero-floating-card">
+            <div class="hero-floating-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong data-i18n="hero_float_title">2-Year Official Warranty</strong>
+              <span data-i18n="hero_float_sub">Free express shipping over $99</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" data-i18n="featured_eyebrow">Featured Collection</span>
+            <h2 class="section-title" data-i18n="featured_title">Engineered to stand out</h2>
+            <p class="section-subtitle" data-i18n="featured_subtitle">Our most-loved wireless accessories, handpicked for design and performance.</p>
+          </div>
+          <a href="pages/products.html" class="btn btn-outline" data-i18n="view_all_products">View All Products</a>
+        </div>
+        <div class="grid-4" id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow" data-i18n="categories_eyebrow">Shop by Category</span>
+          <h2 class="section-title" data-i18n="categories_title">Explore our ecosystem</h2>
+          <p class="section-subtitle" data-i18n="categories_subtitle">Find precision gear tailored to your listening, work, and mobile setup.</p>
+        </div>
+
+        <div class="grid-3">
+          <a href="pages/products.html?category=headphones" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </span>
+            <h3 data-i18n="cat_headphones">Headphones</h3>
+            <p data-i18n="cat_headphones_desc">Studio-grade wireless audio &amp; ANC</p>
+          </a>
+
+          <a href="pages/products.html?category=smartwatches" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/><path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"/></svg>
+            </span>
+            <h3 data-i18n="cat_smartwatches">Smart Watches</h3>
+            <p data-i18n="cat_smartwatches_desc">AMOLED fitness &amp; titanium durability</p>
+          </a>
+
+          <a href="pages/products.html?category=keyboards" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="8" y1="16" x2="16" y2="16"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/><line x1="14" y1="12" x2="14.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
+            </span>
+            <h3 data-i18n="cat_keyboards">Keyboards</h3>
+            <p data-i18n="cat_keyboards_desc">Mechanical precision &amp; slim comfort</p>
+          </a>
+
+          <a href="pages/products.html?category=mice" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><line x1="12" y1="7" x2="12" y2="11"/></svg>
+            </span>
+            <h3 data-i18n="cat_mice">Computer Mice</h3>
+            <p data-i18n="cat_mice_desc">Ultralight tracking &amp; ergonomics</p>
+          </a>
+
+          <a href="pages/products.html?category=speakers" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><line x1="12" y1="6" x2="12.01" y2="6"/></svg>
+            </span>
+            <h3 data-i18n="cat_speakers">Speakers</h3>
+            <p data-i18n="cat_speakers_desc">360° spatial sound anywhere</p>
+          </a>
+
+          <a href="pages/products.html?category=accessories" class="category-card">
+            <span class="category-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <h3 data-i18n="cat_accessories">Phone Accessories</h3>
+            <p data-i18n="cat_accessories_desc">MagSafe charging &amp; aramid protection</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Video & Audio Preview Section -->
+    <section class="section section-dark" id="media-showcase">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow" data-i18n="media_eyebrow">See &amp; Hear NOVA</span>
+          <h2 class="section-title" data-i18n="media_title">Experience the sound &amp; design</h2>
+          <p class="section-subtitle" data-i18n="media_subtitle">Watch our product showcase film and preview our acoustic tuning directly in your browser.</p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="video-card">
+            <video controls preload="metadata" poster="assets/images/hero-banner.jpg">
+              <source src="assets/videos/nova-promo.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback.
+            </video>
+            <figcaption style="padding: 12px 8px 4px; color: #CBD5E1; font-size: 0.9rem;" data-i18n="video_caption">
+              NOVA STORE — 2026 Collection Promotional Showcase
+            </figcaption>
+          </figure>
+
+          <div class="audio-card" id="nova-audio-card">
+            <div>
+              <span class="badge badge-blue" data-i18n="audio_badge">Hi-Res Acoustic Preview</span>
+              <h3 style="margin-top: 14px;" data-i18n="audio_title">NOVA Signature Sound Demo</h3>
+              <p style="margin-top: 8px;" data-i18n="audio_desc">Press play to hear a warm ambient soundscape demonstrating balanced lows, clean mids, and crisp highs.</p>
+              <div class="audio-visual" aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </div>
+            <div>
+              <audio id="nova-audio-player" controls preload="metadata">
+                <source src="assets/audio/nova-audio-preview.mp3" type="audio/mpeg">
+                Your browser does not support HTML5 audio playback.
+              </audio>
+              <p id="nova-audio-status" style="margin-top: 10px; font-size: 0.8rem; color: #94A3B8;" data-i18n="audio_status_idle">
+                Ready to play • Local stereo MP3 demo
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose NOVA -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow" data-i18n="why_eyebrow">Why Choose NOVA</span>
+          <h2 class="section-title" data-i18n="why_title">Built on trust and craft</h2>
+          <p class="section-subtitle" data-i18n="why_subtitle">Every product balances premium materials, reliable engineering, and clean minimalism.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <h3 data-i18n="why_1_title">Minimalist Engineering</h3>
+            <p data-i18n="why_1_desc">Anodized aluminum, sapphire glass, and soft-touch finishes designed to last years.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            <h3 data-i18n="why_2_title">Authentic Quality</h3>
+            <p data-i18n="why_2_desc">Every accessory undergoes strict acoustic, battery, and durability testing before launch.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <h3 data-i18n="why_3_title">Seamless Compatibility</h3>
+            <p data-i18n="why_3_desc">Multi-device Bluetooth and USB-C support across macOS, Windows, iOS, and Android.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <h3 data-i18n="why_4_title">Dedicated Support</h3>
+            <p data-i18n="why_4_desc">Fast, human customer care ready to help with product guidance and setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Benefits Strip -->
+    <section class="section-sm section-alt">
+      <div class="container">
+        <div class="benefits-strip">
+          <div class="benefit-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+            <div>
+              <h4 data-i18n="benefit_1_title">Free Express Shipping</h4>
+              <p data-i18n="benefit_1_desc">On all orders over $99</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <h4 data-i18n="benefit_2_title">2-Year Warranty</h4>
+              <p data-i18n="benefit_2_desc">Full hardware coverage</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </span>
+            <div>
+              <h4 data-i18n="benefit_3_title">30-Day Returns</h4>
+              <p data-i18n="benefit_3_desc">Hassle-free exchanges</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div>
+              <h4 data-i18n="benefit_4_title">Secure Demo Checkout</h4>
+              <p data-i18n="benefit_4_desc">Frontend academic store</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 data-i18n="newsletter_title">Join the NOVA Dispatch</h2>
+            <p data-i18n="newsletter_desc">Get early access to product launches, minimalist desk setups, and exclusive seasonal drops.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only" data-i18n="label_email">Email Address</label>
+            <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Enter your email address" required>
+            <button type="submit" class="btn btn-primary" data-i18n="newsletter_btn">Subscribe</button>
+            <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span>NOVA <span class="accent">STORE</span></span>
+          </a>
+          <p data-i18n="footer_desc">Premium minimalist technology and electronic accessories built for modern creators, students, and professionals.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_shop">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="pages/products.html?category=headphones" data-i18n="cat_headphones">Headphones</a></li>
+            <li><a href="pages/products.html?category=smartwatches" data-i18n="cat_smartwatches">Smart Watches</a></li>
+            <li><a href="pages/products.html?category=keyboards" data-i18n="cat_keyboards">Keyboards</a></li>
+            <li><a href="pages/products.html?category=mice" data-i18n="cat_mice">Computer Mice</a></li>
+            <li><a href="pages/products.html?category=speakers" data-i18n="cat_speakers">Speakers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_company">Company</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="pages/products.html" data-i18n="nav_products">Products</a></li>
+            <li><a href="pages/about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="pages/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+            <li><a href="pages/signin.html" data-i18n="nav_signin">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_contact">Contact</h3>
+          <ul class="footer-contact-list">
+            <li><span>support@novastore.demo</span></li>
+            <li><span>+1 (555) 234-5678</span></li>
+            <li data-i18n="footer_address">42 Innovation Ave, Tech District</li>
+            <li data-i18n="footer_hours">Sun – Thu: 9:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 NOVA STORE. All rights reserved.</p>
+        <p class="footer-bottom-note" data-i18n="footer_academic_note">Academic frontend demonstration — HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

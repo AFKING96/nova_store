@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — NOVA STORE</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NOVA <span class="accent">STORE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="products.html" class="nav-link" data-i18n="nav_products">Products</a>
+        <a href="about.html" class="nav-link active" data-i18n="nav_about">About Us</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>العربية</span>
+        </button>
+        <button type="button" class="cart-btn" data-cart-open data-i18n-aria="nav_cart" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <div class="nav-auth-links" data-auth-slot>
+          <a href="signin.html" class="btn btn-outline btn-sm" data-i18n="nav_signin">Sign In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm" data-i18n="nav_signup">Sign Up</a>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="open_menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-links">
+      <a href="../index.html" data-i18n="nav_home">Home</a>
+      <a href="products.html" data-i18n="nav_products">Products</a>
+      <a href="about.html" class="active" data-i18n="nav_about">About Us</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact Us</a>
+    </div>
+    <div class="mobile-nav-auth" data-auth-slot>
+      <a href="signin.html" class="btn btn-outline btn-sm" data-i18n="nav_signin">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm" data-i18n="nav_signup">Sign Up</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="nav_home">Home</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="nav_about">About Us</span>
+        </nav>
+        <h1 data-i18n="about_banner_title">About NOVA STORE</h1>
+        <p data-i18n="about_banner_desc">We design and curate timeless technology accessories that elevate your everyday workflow.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-split">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="about_story_eyebrow">Our Story</span>
+          <h2 class="section-title" data-i18n="about_story_title">Simplicity meets modern engineering</h2>
+          <p style="margin-top: 16px; color: var(--color-text-muted); line-height: 1.75;" data-i18n="about_story_p1">
+            Founded as a forward-thinking technology retail concept, NOVA STORE was born from a simple frustration: everyday tech accessories were either overly cluttered or compromised on build quality.
+          </p>
+          <p style="margin-top: 14px; color: var(--color-text-muted); line-height: 1.75;" data-i18n="about_story_p2">
+            We focus on clean silhouettes, durable anodized metals, balanced acoustics, and intuitive wireless experiences—so every device on your desk feels intentional.
+          </p>
+        </div>
+        <div class="about-image reveal">
+          <img src="../assets/images/about-studio.jpg" alt="Minimalist NOVA STORE workspace with brushed aluminum headphones, keyboard, and smartwatch">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container grid-2">
+        <div class="mission-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          <h3 data-i18n="about_mission_title">Our Mission</h3>
+          <p data-i18n="about_mission_desc">To make thoughtfully engineered, reliable, and aesthetically refined technology accessible to students, creators, and professionals everywhere.</p>
+        </div>
+        <div class="mission-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <h3 data-i18n="about_vision_title">Our Vision</h3>
+          <p data-i18n="about_vision_desc">To become a benchmark brand for minimalist tech ecosystems where performance, comfort, and honest design coexist seamlessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow" data-i18n="why_eyebrow">Why Choose NOVA</span>
+          <h2 class="section-title" data-i18n="why_title">Built on trust and craft</h2>
+        </div>
+        <div class="grid-4">
+          <div class="feature-card">
+            <h3 data-i18n="why_1_title">Minimalist Engineering</h3>
+            <p data-i18n="why_1_desc">Anodized aluminum, sapphire glass, and soft-touch finishes designed to last years.</p>
+          </div>
+          <div class="feature-card">
+            <h3 data-i18n="why_2_title">Authentic Quality</h3>
+            <p data-i18n="why_2_desc">Every accessory undergoes strict acoustic, battery, and durability testing before launch.</p>
+          </div>
+          <div class="feature-card">
+            <h3 data-i18n="why_3_title">Seamless Compatibility</h3>
+            <p data-i18n="why_3_desc">Multi-device Bluetooth and USB-C support across macOS, Windows, iOS, and Android.</p>
+          </div>
+          <div class="feature-card">
+            <h3 data-i18n="why_4_title">Dedicated Support</h3>
+            <p data-i18n="why_4_desc">Fast, human customer care ready to help with product guidance and setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="newsletter-box" style="grid-template-columns: 1fr auto; align-items: center;">
+          <div>
+            <h2 data-i18n="about_cta_title">Ready to upgrade your daily setup?</h2>
+            <p data-i18n="about_cta_desc">Explore our full catalog of wireless audio, smart wearables, and workspace essentials.</p>
+          </div>
+          <a href="products.html" class="btn btn-primary btn-lg" data-i18n="hero_cta_shop">Shop Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span>NOVA <span class="accent">STORE</span></span>
+          </a>
+          <p data-i18n="footer_desc">Premium minimalist technology and electronic accessories built for modern creators, students, and professionals.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_shop">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="products.html?category=headphones" data-i18n="cat_headphones">Headphones</a></li>
+            <li><a href="products.html?category=smartwatches" data-i18n="cat_smartwatches">Smart Watches</a></li>
+            <li><a href="products.html?category=keyboards" data-i18n="cat_keyboards">Keyboards</a></li>
+            <li><a href="products.html?category=speakers" data-i18n="cat_speakers">Speakers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_company">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footer_contact">Contact</h3>
+          <ul class="footer-contact-list">
+            <li><span>support@novastore.demo</span></li>
+            <li><span>+1 (555) 234-5678</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">© 2026 NOVA STORE. All rights reserved.</p>
+        <p class="footer-bottom-note" data-i18n="footer_academic_note">Academic frontend demonstration — HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/language.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
