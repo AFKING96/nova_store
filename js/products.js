@@ -1,264 +1,213 @@
 /* ==========================================================================
-   NOVA STORE — Product Catalog, Filtering, Search, Sorting & Details
+   NOVA STORE — Official Product Catalog, Hero Carousel, Wishlist & Details
    ========================================================================== */
 
 window.NOVA_PRODUCTS = [
   {
     id: 1,
-    category: 'headphones',
-    price: 299,
-    rating: 4.9,
-    tag: 'bestseller',
-    featured: true,
-    image: 'assets/images/aura-headphones.jpg',
-    name_en: 'NOVA Aura Pro',
-    name_ar: 'نوفا أورا برو',
-    cat_en: 'Headphones',
-    cat_ar: 'سماعات الرأس',
-    desc_en: 'Wireless adaptive noise-cancelling headphones with spatial audio, brushed aluminum earcups, and 40-hour battery life.',
-    desc_ar: 'سماعات رأس لاسلكية بعزل ضوضاء متكيف وصوت مكاني وإطار من الألومنيوم المصقول وبطارية تدوم 40 ساعة.',
+    name_en: 'Logitech MX Master 4',
+    name_ar: 'Logitech MX Master 4',
+    brand: 'Logitech',
+    category: 'mice',
+    cat_en: 'Wireless Productivity Mouse',
+    cat_ar: 'فأرة إنتاجية لاسلكية',
+    image: 'public/images/products/mx-master-4-graphite-top-angle-gallery-1.webp',
+    manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-master-4.910-007558',
+    desc_en: 'Wireless Productivity Mouse',
+    desc_ar: 'فأرة إنتاجية لاسلكية متطورة بلون جرافيت لتعدد الأجهزة.',
     specs: [
-      { k_en: 'Connectivity', k_ar: 'الاتصال', v_en: 'Bluetooth 5.4 / USB-C', v_ar: 'بلوتوث 5.4 / USB-C' },
-      { k_en: 'Battery Life', k_ar: 'عمر البطارية', v_en: '40 Hours (ANC On)', v_ar: '40 ساعة (مع العزل)' },
-      { k_en: 'Drivers', k_ar: 'المشغلات', v_en: '40mm Custom Beryllium', v_ar: '40 مم بيريليوم مخصص' },
-      { k_en: 'Weight', k_ar: 'الوزن', v_en: '254g', v_ar: '254 جم' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Logitech', v_ar: 'Logitech' },
+      { k_en: 'Category', k_ar: 'الفئة', v_en: 'Wireless Productivity Mouse', v_ar: 'فأرة إنتاجية لاسلكية' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Graphite', v_ar: 'جرافيت' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Logitech Official', v_ar: 'موقع Logitech الرسمي' }
+    ],
+    price: 119,
+    rating: 4.8,
+    reviewsLabel: '1.9K',
+    tag: 'bestseller',
+    bestseller: true,
+    availability: 'in_stock'
   },
   {
     id: 2,
-    category: 'smartwatches',
-    price: 349,
-    rating: 4.8,
-    tag: 'new',
-    featured: true,
-    image: 'assets/images/pulse-watch.jpg',
-    name_en: 'NOVA Pulse Watch Ultra',
-    name_ar: 'نوفا بالس ووتش ألترا',
-    cat_en: 'Smart Watches',
-    cat_ar: 'الساعات الذكية',
-    desc_en: 'Grade-5 titanium smartwatch with sapphire glass AMOLED display, dual-band GPS, and multi-day endurance.',
-    desc_ar: 'ساعة ذكية من التيتانيوم بزجاج ياقوتي وشاشة AMOLED ونظام GPS مزدوج النطاق وبطارية متعددة الأيام.',
+    name_en: 'Logitech G PRO X TKL',
+    name_ar: 'Logitech G PRO X TKL',
+    brand: 'Logitech G',
+    category: 'keyboards',
+    cat_en: 'Wireless Gaming Keyboard',
+    cat_ar: 'لوحة مفاتيح ألعاب لاسلكية',
+    image: 'public/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp',
+    manufacturerUrl: 'https://www.logitechg.com/en-us/shop/p/pro-x-tkl-wireless-keyboard',
+    desc_en: 'Wireless Gaming Keyboard',
+    desc_ar: 'لوحة مفاتيح ألعاب ميكانيكية لاسلكية بتقنية LIGHTSPEED.',
     specs: [
-      { k_en: 'Case Material', k_ar: 'هيكل الساعة', v_en: 'Brushed Titanium 46mm', v_ar: 'تيتانيوم مصقول 46 مم' },
-      { k_en: 'Display', k_ar: 'الشاشة', v_en: 'LTPO AMOLED 2000 nits', v_ar: 'AMOLED بسطوع 2000 نت' },
-      { k_en: 'Water Resistance', k_ar: 'مقاومة الماء', v_en: '100m / 10 ATM', v_ar: '100 متر / 10 ATM' },
-      { k_en: 'Battery', k_ar: 'البطارية', v_en: 'Up to 7 Days', v_ar: 'حتى 7 أيام' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Logitech G', v_ar: 'Logitech G' },
+      { k_en: 'Form Factor', k_ar: 'التصميم', v_en: 'Tenkeyless (TKL)', v_ar: 'مدمجة (TKL)' },
+      { k_en: 'Wireless', k_ar: 'الاتصال', v_en: 'LIGHTSPEED Wireless', v_ar: 'LIGHTSPEED اللاسلكي' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Black', v_ar: 'أسود' }
+    ],
+    price: 179,
+    rating: 4.9,
+    reviewsLabel: '3.2K',
+    tag: 'new',
+    bestseller: true,
+    availability: 'in_stock'
   },
   {
     id: 3,
+    name_en: 'Logitech G515 LIGHTSPEED',
+    name_ar: 'Logitech G515 LIGHTSPEED',
+    brand: 'Logitech G',
     category: 'keyboards',
-    price: 179,
-    rating: 4.9,
-    tag: 'bestseller',
-    featured: true,
-    image: 'assets/images/keys-75-keyboard.jpg',
-    name_en: 'NOVA Keys 75 Mechanical',
-    name_ar: 'نوفا كيز 75 ميكانيكية',
-    cat_en: 'Keyboards',
-    cat_ar: 'لوحات المفاتيح',
-    desc_en: 'Compact 75% gasket-mounted wireless mechanical keyboard with CNC aluminum body and hot-swappable tactile switches.',
-    desc_ar: 'لوحة مفاتيح ميكانيكية لاسلكية مدمجة بنسبة 75% بهيكل ألومنيوم CNC ومفاتيح قابلة للتبديل السريع.',
+    cat_en: 'Wireless TKL Keyboard',
+    cat_ar: 'لوحة مفاتيح لاسلكية TKL',
+    image: 'public/images/products/g515-keyboard-white-gallery-2-us.webp',
+    manufacturerUrl: 'https://www.logitechg.com/en-us/shop/p/g515-tkl-wireless-keyboard.920-012538',
+    desc_en: 'Wireless TKL Keyboard',
+    desc_ar: 'لوحة مفاتيح لاسلكية منخفضة الارتفاع بلون أبيض.',
     specs: [
-      { k_en: 'Layout', k_ar: 'التصميم', v_en: '75% Compact (82 Keys)', v_ar: 'مدمج 75% (82 مفتاحاً)' },
-      { k_en: 'Switches', k_ar: 'المفاتيح', v_en: 'Hot-Swap Tactile', v_ar: 'لمسية قابلة للتبديل' },
-      { k_en: 'Connection', k_ar: 'الاتصال', v_en: '2.4GHz / BT 5.3 / Wired', v_ar: '2.4GHz / بلوتوث / سلكي' },
-      { k_en: 'Battery', k_ar: 'البطارية', v_en: '4000 mAh Rechargeable', v_ar: '4000 مللي أمبير' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Logitech G', v_ar: 'Logitech G' },
+      { k_en: 'Profile', k_ar: 'الارتفاع', v_en: 'Low-Profile TKL', v_ar: 'منخفضة الارتفاع TKL' },
+      { k_en: 'Wireless', k_ar: 'الاتصال', v_en: 'LIGHTSPEED Wireless', v_ar: 'LIGHTSPEED اللاسلكي' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'White', v_ar: 'أبيض' }
+    ],
+    price: 149,
+    rating: 4.7,
+    reviewsLabel: '842',
+    tag: 'new',
+    bestseller: true,
+    availability: 'in_stock'
   },
   {
     id: 4,
+    name_en: 'Logitech MX Ergo S',
+    name_ar: 'Logitech MX Ergo S',
+    brand: 'Logitech',
     category: 'mice',
-    price: 119,
-    rating: 4.8,
-    tag: 'popular',
-    featured: true,
-    image: 'assets/images/glide-mouse.jpg',
-    name_en: 'NOVA Glide Pro Mouse',
-    name_ar: 'نوفا غلايد برو',
-    cat_en: 'Computer Mice',
-    cat_ar: 'فأرات الحاسوب',
-    desc_en: 'Ultralight sculpted matte graphite wireless mouse with 26K DPI precision optical sensor and silent magnetic scroll.',
-    desc_ar: 'فأرة لاسلكية خفيفة الوزن بمستشعر بصري دقيق 26000 DPI وعجلة تمرير مغناطيسية هادئة.',
+    cat_en: 'Wireless Trackball Mouse',
+    cat_ar: 'فأرة كرة تتبع لاسلكية',
+    image: 'public/images/products/mx-ergo-s-graphite-gallery-1.webp',
+    manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-ergo-s-wireless-trackball-mouse.910-007260',
+    desc_en: 'Wireless Trackball Mouse',
+    desc_ar: 'فأرة كرة تتبع لاسلكية مريحة للتحكم الدقيق بالإبهام.',
     specs: [
-      { k_en: 'Sensor', k_ar: 'المستشعر', v_en: '26,000 DPI Optical', v_ar: 'بصري 26,000 DPI' },
-      { k_en: 'Weight', k_ar: 'الوزن', v_en: '58g Ultralight', v_ar: '58 جم خفيفة جداً' },
-      { k_en: 'Battery Life', k_ar: 'عمر البطارية', v_en: '80 Hours', v_ar: '80 ساعة' },
-      { k_en: 'Charging', k_ar: 'الشحن', v_en: 'USB-C Fast Charge', v_ar: 'شحن سريع USB-C' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Logitech', v_ar: 'Logitech' },
+      { k_en: 'Type', k_ar: 'النوع', v_en: 'Wireless Trackball Mouse', v_ar: 'فأرة كرة تتبع لاسلكية' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Graphite', v_ar: 'جرافيت' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Logitech Official', v_ar: 'موقع Logitech الرسمي' }
+    ],
+    price: 99,
+    rating: 4.7,
+    reviewsLabel: '620',
+    tag: '',
+    bestseller: false,
+    availability: 'in_stock'
   },
   {
     id: 5,
-    category: 'speakers',
-    price: 229,
-    rating: 4.7,
-    tag: 'new',
-    featured: false,
-    image: 'assets/images/soundcore-speaker.jpg',
-    name_en: 'NOVA SoundCore 360',
-    name_ar: 'نوفا ساوند كور 360',
-    cat_en: 'Speakers',
-    cat_ar: 'مكبرات الصوت',
-    desc_en: 'Omnidirectional acoustic fabric Bluetooth speaker with deep balanced bass, anodized aluminum top, and subtle LED ring.',
-    desc_ar: 'مكبر صوت بلوتوث محيطي 360 درجة بجهير متوازن وغطاء علوي من الألومنيوم المؤكسد وحلقة إضاءة أنيقة.',
+    name_en: 'Logitech MX Vertical',
+    name_ar: 'Logitech MX Vertical',
+    brand: 'Logitech',
+    category: 'mice',
+    cat_en: 'Vertical Ergonomic Mouse',
+    cat_ar: 'فأرة عمودية مريحة',
+    image: 'public/images/products/mx-vertical-gallery-04.webp',
+    manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-vertical-ergonomic-mouse.910-005447',
+    desc_en: 'Vertical Ergonomic Mouse',
+    desc_ar: 'فأرة عمودية لاسلكية مريحة تدعم وضعية اليد الطبيعية.',
     specs: [
-      { k_en: 'Output Power', k_ar: 'القدرة الصوتية', v_en: '45W 360° Stereo', v_ar: '45 واط ستيريو 360°' },
-      { k_en: 'Protection', k_ar: 'الحماية', v_en: 'IP67 Dust & Water', v_ar: 'IP67 ضد الماء والغبار' },
-      { k_en: 'Playback', k_ar: 'مدة التشغيل', v_en: '18 Hours', v_ar: '18 ساعة' },
-      { k_en: 'Pairing', k_ar: 'الاقتران', v_en: 'Stereo Link (2x Units)', v_ar: 'ربط ستيريو لمكبرين' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Logitech', v_ar: 'Logitech' },
+      { k_en: 'Type', k_ar: 'النوع', v_en: 'Vertical Ergonomic Mouse', v_ar: 'فأرة عمودية مريحة' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Graphite / Silver', v_ar: 'جرافيت / فضي' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Logitech Official', v_ar: 'موقع Logitech الرسمي' }
+    ],
+    price: 99,
+    rating: 4.8,
+    reviewsLabel: '1.1K',
+    tag: '',
+    bestseller: false,
+    availability: 'in_stock'
   },
   {
     id: 6,
-    category: 'accessories',
-    price: 139,
-    rating: 4.9,
-    tag: 'popular',
-    featured: false,
-    image: 'assets/images/magcharge-station.jpg',
-    name_en: 'NOVA MagCharge Station',
-    name_ar: 'محطة شحن نوفا ماج تشارج',
-    cat_en: 'Phone Accessories',
-    cat_ar: 'إكسسوارات الهاتف',
-    desc_en: 'Minimalist 3-in-1 magnetic wireless charger crafted in anodized slate aluminum for phone, watch, and earbuds.',
-    desc_ar: 'شاحن لاسلكي مغناطيسي 3 في 1 من الألومنيوم المؤكسد لشحن الهاتف والساعة والسماعات في وقت واحد.',
+    name_en: 'Beats Studio Pro',
+    name_ar: 'Beats Studio Pro',
+    brand: 'Beats',
+    category: 'headphones',
+    cat_en: 'Wireless Headphones',
+    cat_ar: 'سماعات رأس لاسلكية',
+    image: 'public/images/products/black-01-studiopro.jpg.large.2x.webp',
+    manufacturerUrl: 'https://www.beatsbydre.com/headphones/studio-pro-wireless',
+    desc_en: 'Wireless ANC Headphones',
+    desc_ar: 'سماعات رأس لاسلكية فوق الأذن مع عزل الضوضاء النشط.',
     specs: [
-      { k_en: 'Fast Charge', k_ar: 'الشحن السريع', v_en: 'Qi2 15W Magnetic', v_ar: 'Qi2 بقوة 15 واط' },
-      { k_en: 'Devices', k_ar: 'الأجهزة المدعومة', v_en: 'Phone + Watch + Buds', v_ar: 'هاتف + ساعة + سماعات' },
-      { k_en: 'Material', k_ar: 'الخامة', v_en: 'CNC Aluminum & Silicone', v_ar: 'ألومنيوم CNC وسيليكون' },
-      { k_en: 'Adapter', k_ar: 'المحول', v_en: '40W USB-C Included', v_ar: 'محول 40 واط مرفق' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Beats', v_ar: 'Beats' },
+      { k_en: 'Style', k_ar: 'النوع', v_en: 'Over-Ear Wireless ANC', v_ar: 'فوق الأذن لاسلكية ANC' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Black', v_ar: 'أسود' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Beats Official', v_ar: 'موقع Beats الرسمي' }
+    ],
+    price: 299,
+    rating: 4.9,
+    reviewsLabel: '2.5K+',
+    tag: 'bestseller',
+    bestseller: false,
+    availability: 'in_stock'
   },
   {
     id: 7,
-    category: 'headphones',
-    price: 199,
-    rating: 4.8,
-    tag: 'new',
-    featured: false,
-    image: 'assets/images/airbuds-studio.jpg',
-    name_en: 'NOVA AirBuds Studio',
-    name_ar: 'نوفا إيربدز ستوديو',
-    cat_en: 'Headphones',
-    cat_ar: 'سماعات الرأس',
-    desc_en: 'True wireless Hi-Res earbuds featuring dual-driver acoustics, adaptive transparency mode, and compact matte case.',
-    desc_ar: 'سماعات أذن لاسلكية عالية الدقة بمحركين صوتيين ووضع شفافية متكيف وعلبة شحن أنيقة غير لامعة.',
+    name_en: 'Beats Powerbeats Pro 2',
+    name_ar: 'Beats Powerbeats Pro 2',
+    brand: 'Beats',
+    category: 'earbuds',
+    cat_en: 'High-Performance Earbuds',
+    cat_ar: 'سماعات أذن عالية الأداء',
+    image: 'public/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp',
+    manufacturerUrl: 'https://www.beatsbydre.com/earbuds/powerbeats-pro-2.',
+    desc_en: 'High-Performance Earbuds',
+    desc_ar: 'سماعات أذن رياضية لاسلكية عالية الأداء بلون رملي فاتح.',
     specs: [
-      { k_en: 'Audio Codec', k_ar: 'ترميز الصوت', v_en: 'LDAC / AAC Hi-Res', v_ar: 'LDAC / AAC عالي الدقة' },
-      { k_en: 'Playtime', k_ar: 'وقت التشغيل', v_en: '8h / 32h with Case', v_ar: '8 ساعات / 32 مع العلبة' },
-      { k_en: 'Waterproof', k_ar: 'مقاومة الماء', v_en: 'IPX5 Sweat Resistant', v_ar: 'IPX5 مقاومة للتعرق' },
-      { k_en: 'Charging', k_ar: 'الشحن', v_en: 'Wireless & USB-C', v_ar: 'لاسلكي وUSB-C' }
-    ]
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Beats', v_ar: 'Beats' },
+      { k_en: 'Style', k_ar: 'النوع', v_en: 'True Wireless Earbuds', v_ar: 'سماعات أذن لاسلكية' },
+      { k_en: 'Finish', k_ar: 'اللون', v_en: 'Quick Sand', v_ar: 'رملي فاتح' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Beats Official', v_ar: 'موقع Beats الرسمي' }
+    ],
+    price: 249,
+    rating: 4.8,
+    reviewsLabel: '1.4K',
+    tag: 'hot',
+    bestseller: true,
+    availability: 'in_stock'
   },
   {
     id: 8,
+    name_en: 'Apple Watch SE 3',
+    name_ar: 'Apple Watch SE 3',
+    brand: 'Apple',
     category: 'smartwatches',
-    price: 219,
-    rating: 4.7,
-    tag: 'popular',
-    featured: false,
-    image: 'assets/images/chrono-watch.jpg',
-    name_en: 'NOVA Chrono Fit SE',
-    name_ar: 'نوفا كرونو فيت SE',
-    cat_en: 'Smart Watches',
-    cat_ar: 'الساعات الذكية',
-    desc_en: 'Slim round AMOLED smartwatch with silver aluminum bezel, sleep & heart tracking, and featherlight comfort.',
-    desc_ar: 'ساعة ذكية دائرية رفيعة بإطار ألومنيوم فضي وتتبع دقيق للنوم والنبض وراحة فائقة طوال اليوم.',
+    cat_en: 'Smartwatch',
+    cat_ar: 'ساعة ذكية',
+    image: 'public/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp',
+    manufacturerUrl: 'https://www.apple.com/eg/apple-watch-se-3/specs/',
+    desc_en: 'Essential Smart Watch',
+    desc_ar: 'ساعة Apple الذكية الأساسية لتتبع اللياقة والتواصل اليومي.',
     specs: [
-      { k_en: 'Case Size', k_ar: 'المقاس', v_en: '42mm Aluminum', v_ar: '42 مم ألومنيوم' },
-      { k_en: 'Sensors', k_ar: 'المستشعرات', v_en: 'HR, SpO2, Sleep', v_ar: 'نبض، أكسجين، نوم' },
-      { k_en: 'Battery Life', k_ar: 'عمر البطارية', v_en: 'Up to 10 Days', v_ar: 'حتى 10 أيام' },
-      { k_en: 'Strap', k_ar: 'السوار', v_en: '20mm Quick Release', v_ar: '20 مم سريع الفك' }
-    ]
-  },
-  {
-    id: 9,
-    category: 'keyboards',
-    price: 129,
-    rating: 4.6,
-    tag: '',
-    featured: false,
-    image: 'assets/images/slimboard-keyboard.jpg',
-    name_en: 'NOVA SlimBoard Wireless',
-    name_ar: 'نوفا سليم بورد اللاسلكية',
-    cat_en: 'Keyboards',
-    cat_ar: 'لوحات المفاتيح',
-    desc_en: 'Ultra-thin aluminum low-profile wireless keyboard engineered for silent typing and seamless 3-device switching.',
-    desc_ar: 'لوحة مفاتيح لاسلكية فائقة النحافة من الألومنيوم لكتابة هادئة وتبديل سلس بين 3 أجهزة.',
-    specs: [
-      { k_en: 'Profile', k_ar: 'السمك', v_en: '11.5mm Ultra-Slim', v_ar: '11.5 مم فائق النحافة' },
-      { k_en: 'Multi-Host', k_ar: 'الأجهزة', v_en: 'Switch 3 Devices', v_ar: 'تبديل بين 3 أجهزة' },
-      { k_en: 'Battery', k_ar: 'البطارية', v_en: 'Up to 4 Months', v_ar: 'حتى 4 أشهر' },
-      { k_en: 'OS Support', k_ar: 'التوافق', v_en: 'macOS, Windows, iPadOS', v_ar: 'macOS وWindows وiPadOS' }
-    ]
-  },
-  {
-    id: 10,
-    category: 'mice',
-    price: 99,
-    rating: 4.8,
-    tag: '',
-    featured: false,
-    image: 'assets/images/ergotrack-mouse.jpg',
-    name_en: 'NOVA ErgoTrack Mouse',
-    name_ar: 'نوفا إرجو تراك',
-    cat_en: 'Computer Mice',
-    cat_ar: 'فأرات الحاسوب',
-    desc_en: 'Ergonomically contoured matte slate productivity mouse featuring a thumb rest and machined metal scroll wheel.',
-    desc_ar: 'فأرة إنتاجية بتصميم مريح لليد مع مسند للإبهام وعجلة تمرير معدنية دقيقة.',
-    specs: [
-      { k_en: 'Ergonomics', k_ar: 'التصميم', v_en: 'Right-Hand Sculpted', v_ar: 'منحوت مريح لليد اليمنى' },
-      { k_en: 'Buttons', k_ar: 'الأزرار', v_en: '6 Programmable Silent', v_ar: '6 أزرار صامتة قابلة للبرمجة' },
-      { k_en: 'Battery', k_ar: 'البطارية', v_en: '70 Days per Charge', v_ar: '70 يوماً لكل شحنة' },
-      { k_en: 'Connectivity', k_ar: 'الاتصال', v_en: 'Bluetooth 5.2 / Receiver', v_ar: 'بلوتوث 5.2 / مستقبل' }
-    ]
-  },
-  {
-    id: 11,
-    category: 'speakers',
-    price: 89,
-    rating: 4.7,
-    tag: '',
-    featured: false,
-    image: 'assets/images/pocket-speaker.jpg',
-    name_en: 'NOVA Pocket Beat Mini',
-    name_ar: 'نوفا بوكيت بيت ميني',
-    cat_en: 'Speakers',
-    cat_ar: 'مكبرات الصوت',
-    desc_en: 'Rugged travel-ready mini Bluetooth speaker wrapped in deep slate waterproof fabric with braided carry strap.',
-    desc_ar: 'مكبر صوت صغير متين للسفر مغطى بقماش مقاوم للماء بلون أزرق داكن مع حزام حمل مضفر.',
-    specs: [
-      { k_en: 'Power', k_ar: 'القدرة', v_en: '12W Punchy Audio', v_ar: '12 واط صوت قوي' },
-      { k_en: 'Water Rating', k_ar: 'مقاومة الماء', v_en: 'IP67 Waterproof', v_ar: 'IP67 مقاوم للماء' },
-      { k_en: 'Battery', k_ar: 'البطارية', v_en: '14 Hours Playtime', v_ar: '14 ساعة تشغيل' },
-      { k_en: 'Weight', k_ar: 'الوزن', v_en: '240g Pocket Size', v_ar: '240 جم حجم الجيب' }
-    ]
-  },
-  {
-    id: 12,
-    category: 'accessories',
-    price: 59,
+      { k_en: 'Brand', k_ar: 'العلامة التجارية', v_en: 'Apple', v_ar: 'Apple' },
+      { k_en: 'Category', k_ar: 'الفئة', v_en: 'Smartwatch', v_ar: 'ساعة ذكية' },
+      { k_en: 'Source', k_ar: 'المرجع', v_en: 'Apple Official Specs', v_ar: 'مواصفات Apple الرسمية' },
+      { k_en: 'Status', k_ar: 'الحالة', v_en: 'In Stock (Demo)', v_ar: 'متوفر (عرض تجريبي)' }
+    ],
+    price: 249,
     rating: 4.9,
-    tag: 'bestseller',
-    featured: false,
-    image: 'assets/images/shield-case.jpg',
-    name_en: 'NOVA Shield Aramid Case',
-    name_ar: 'غطاء نوفا شيلد أراميد',
-    cat_en: 'Phone Accessories',
-    cat_ar: 'إكسسوارات الهاتف',
-    desc_en: 'Ultra-thin woven aramid fiber protective case with anodized aluminum camera ring and strong MagSafe array.',
-    desc_ar: 'غطاء حماية فائق النحافة من ألياف الأراميد المنسوجة مع حلقة كاميرا من الألومنيوم ودعم قوي لـ MagSafe.',
-    specs: [
-      { k_en: 'Material', k_ar: 'الخامة', v_en: '1500D Aramid Fiber', v_ar: 'ألياف أراميد 1500D' },
-      { k_en: 'Thickness', k_ar: 'السمك', v_en: '0.95mm Minimal', v_ar: '0.95 مم نحيف جداً' },
-      { k_en: 'Magnets', k_ar: 'المغناطيس', v_en: 'N52 MagSafe Array', v_ar: 'مغناطيس N52 قوي' },
-      { k_en: 'Weight', k_ar: 'الوزن', v_en: '21g Featherlight', v_ar: '21 جم خفيف جداً' }
-    ]
+    reviewsLabel: '1.8K',
+    tag: 'new',
+    bestseller: false,
+    availability: 'in_stock'
   }
 ];
 
 window.NovaProducts = (function () {
   const BASE_PATH = window.location.pathname.replace(/\\/g, '/').includes('/pages/') ? '../' : '';
+  const WISHLIST_KEY = 'nova_store_wishlist';
 
   function getLang() {
     return window.NovaLang ? window.NovaLang.getLang() : 'en';
@@ -268,56 +217,193 @@ window.NovaProducts = (function () {
     return window.NovaLang ? window.NovaLang.t(key) : key;
   }
 
+  function formatProductPrice(price) {
+    if (price === null || price === undefined || price === '') {
+      return t('price_pending');
+    }
+    return '$' + Number(price).toFixed(0);
+  }
+
+  function getWishlist() {
+    try {
+      const raw = localStorage.getItem(WISHLIST_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(Number) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function toggleWishlist(productId) {
+    const id = Number(productId);
+    const list = getWishlist();
+    const exists = list.includes(id);
+    const next = exists ? list.filter((item) => item !== id) : [...list, id];
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(next));
+
+    document.querySelectorAll(`[data-wishlist-btn="${id}"]`).forEach((btn) => {
+      btn.classList.toggle('is-wished', !exists);
+      btn.setAttribute('aria-pressed', String(!exists));
+      btn.setAttribute('aria-label', !exists ? t('wishlist_remove') : t('wishlist_add'));
+    });
+
+    const product = window.NOVA_PRODUCTS.find((p) => p.id === id);
+    if (product && window.NovaCart) {
+      const name = getLang() === 'ar' ? product.name_ar : product.name_en;
+      window.NovaCart.showToast(
+        `${name} — ${t(!exists ? 'wishlist_added_toast' : 'wishlist_removed_toast')}`,
+        !exists ? 'success' : 'info'
+      );
+    }
+  }
+
   function tagLabel(tag) {
-    if (tag === 'bestseller') return `<span class="badge badge-blue product-tag">${t('tag_bestseller')}</span>`;
-    if (tag === 'new') return `<span class="badge badge-dark product-tag">${t('tag_new')}</span>`;
-    if (tag === 'popular') return `<span class="badge badge-green product-tag">${t('tag_popular')}</span>`;
+    if (tag === 'bestseller') return `<span class="badge badge-lime product-tag">${t('tag_bestseller')}</span>`;
+    if (tag === 'new') return `<span class="badge badge-purple product-tag">${t('tag_new')}</span>`;
+    if (tag === 'hot') return `<span class="badge badge-lime product-tag">${t('tag_hot')}</span>`;
     return '';
   }
 
-  function createCardHTML(product) {
+  function createCardHTML(product, index = 0) {
     const lang = getLang();
     const name = lang === 'ar' ? product.name_ar : product.name_en;
-    const cat = lang === 'ar' ? product.cat_ar : product.cat_en;
     const desc = lang === 'ar' ? product.desc_ar : product.desc_en;
+    const wished = getWishlist().includes(product.id);
+    const delay = Math.min(index, 7) * 55;
 
     return `
-      <article class="product-card reveal">
-        <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" class="product-media" aria-label="${name}">
+      <article class="product-card reveal" style="animation-delay: ${delay}ms;">
+        <div class="product-media">
           ${tagLabel(product.tag)}
-          <img src="${BASE_PATH}${product.image}" alt="${name}" loading="lazy">
-        </a>
+          <button type="button"
+                  class="wishlist-btn ${wished ? 'is-wished' : ''}"
+                  data-wishlist-btn="${product.id}"
+                  aria-pressed="${wished}"
+                  aria-label="${wished ? t('wishlist_remove') : t('wishlist_add')}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" aria-label="${name}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
+            <img src="${BASE_PATH}${product.image}" alt="${name}" width="360" height="270" loading="lazy">
+          </a>
+        </div>
         <div class="product-body">
-          <div class="product-category">${cat}</div>
           <h3 class="product-title">
             <a href="${BASE_PATH}pages/product-details.html?id=${product.id}">${name}</a>
           </h3>
           <p class="product-desc">${desc}</p>
-          <div class="product-price-row">
-            <span class="product-price">$${product.price}</span>
-            <span class="product-rating" aria-label="Rating ${product.rating} out of 5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              ${product.rating.toFixed(1)}
-            </span>
+          <div class="product-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>${product.rating.toFixed(1)} (${product.reviewsLabel})</span>
           </div>
-          <div class="product-actions">
+          <div class="product-bottom-row">
+            <span class="product-price">${formatProductPrice(product.price)}</span>
             <button type="button" class="btn btn-primary btn-sm" data-add-to-cart="${product.id}">
-              ${t('btn_add_cart')}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>${t('btn_add_cart')}</span>
             </button>
-            <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" class="btn btn-outline btn-sm">
-              ${t('btn_view_details')}
-            </a>
           </div>
         </div>
       </article>
     `;
   }
 
+  function initHeroCarousel() {
+    const imgEl = document.getElementById('hero-carousel-img');
+    const nameEl = document.getElementById('hero-product-name');
+    const catEl = document.getElementById('hero-product-cat');
+    const priceEl = document.getElementById('hero-product-price');
+    const ratingEl = document.getElementById('hero-product-rating');
+    const shopCta = document.getElementById('hero-shop-cta');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const dotsWrap = document.getElementById('hero-dots');
+    const miniRail = document.getElementById('hero-mini-rail');
+    if (!imgEl || !dotsWrap) return;
+
+    // Order hero slides starting with Beats Studio Pro (id=6), then Smartwatch, Earbuds, Mouse, Keyboard
+    const heroIds = [6, 8, 7, 1, 2];
+    const slides = heroIds.map((id) => window.NOVA_PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    let activeIdx = 0;
+
+    function renderDots() {
+      dotsWrap.innerHTML = slides
+        .map(
+          (p, i) =>
+            `<button type="button" class="carousel-dot ${i === activeIdx ? 'active' : ''}" data-hero-dot="${i}" aria-label="${p.name_en}"></button>`
+        )
+        .join('');
+    }
+
+    function renderMiniRail() {
+      if (!miniRail) return;
+      const upcoming = [1, 2, 3, 4].map((offset) => {
+        const idx = (activeIdx + offset) % slides.length;
+        return { idx, product: slides[idx] };
+      });
+      miniRail.innerHTML = upcoming
+        .map(({ idx, product }) => {
+          const label = getLang() === 'ar' ? product.name_ar : product.name_en;
+          return `
+            <button type="button" class="hero-mini-tile" data-hero-dot="${idx}" aria-label="${label}">
+              <img src="${BASE_PATH}${product.image}" alt="${label}" width="54" height="54">
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function showSlide(nextIdx, animate = true) {
+      activeIdx = (nextIdx + slides.length) % slides.length;
+      const p = slides[activeIdx];
+      const lang = getLang();
+
+      const apply = () => {
+        imgEl.src = BASE_PATH + p.image;
+        imgEl.alt = lang === 'ar' ? p.name_ar : p.name_en;
+        if (nameEl) nameEl.textContent = lang === 'ar' ? p.name_ar : p.name_en;
+        if (catEl) catEl.textContent = lang === 'ar' ? p.cat_ar : p.cat_en;
+        if (priceEl) priceEl.textContent = formatProductPrice(p.price);
+        if (ratingEl) ratingEl.textContent = `${p.rating.toFixed(1)} (${p.reviewsLabel} Reviews)`;
+        if (shopCta) shopCta.href = `${BASE_PATH}pages/product-details.html?id=${p.id}`;
+        renderDots();
+        renderMiniRail();
+        imgEl.classList.remove('is-switching');
+      };
+
+      if (animate) {
+        imgEl.classList.add('is-switching');
+        setTimeout(apply, 160);
+      } else {
+        apply();
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(activeIdx + 1));
+
+    dotsWrap.addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-hero-dot]');
+      if (dot) showSlide(parseInt(dot.getAttribute('data-hero-dot'), 10));
+    });
+
+    if (miniRail) {
+      miniRail.addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-hero-dot]');
+        if (tile) showSlide(parseInt(tile.getAttribute('data-hero-dot'), 10));
+      });
+    }
+
+    document.addEventListener('nova:langchange', () => showSlide(activeIdx, false));
+    showSlide(0, false);
+  }
+
   function renderFeatured() {
     const container = document.getElementById('featured-products-grid');
     if (!container) return;
-    const featured = window.NOVA_PRODUCTS.filter((p) => p.featured).slice(0, 4);
-    container.innerHTML = featured.map(createCardHTML).join('');
+    const bestsellers = window.NOVA_PRODUCTS.filter((p) => p.bestseller).slice(0, 4);
+    container.innerHTML = bestsellers.map((p, idx) => createCardHTML(p, idx)).join('');
   }
 
   function initCatalogPage() {
@@ -329,7 +415,6 @@ window.NovaProducts = (function () {
     const resultsCount = document.getElementById('catalog-results-count');
     const filterButtons = document.querySelectorAll('[data-category-filter]');
 
-    // Read optional ?category= param
     const params = new URLSearchParams(window.location.search);
     let activeCategory = params.get('category') || 'all';
 
@@ -351,15 +436,15 @@ window.NovaProducts = (function () {
 
       if (query) {
         list = list.filter((p) => {
-          const hay = `${p.name_en} ${p.name_ar} ${p.desc_en} ${p.desc_ar} ${p.cat_en} ${p.cat_ar}`.toLowerCase();
+          const hay = `${p.name_en} ${p.name_ar} ${p.brand} ${p.desc_en} ${p.desc_ar} ${p.cat_en} ${p.cat_ar}`.toLowerCase();
           return hay.includes(query);
         });
       }
 
       if (sort === 'price-asc') {
-        list.sort((a, b) => a.price - b.price);
+        list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
       } else if (sort === 'price-desc') {
-        list.sort((a, b) => b.price - a.price);
+        list.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
       } else if (sort === 'name-asc') {
         const lang = getLang();
         list.sort((a, b) => {
@@ -395,7 +480,7 @@ window.NovaProducts = (function () {
         return;
       }
 
-      grid.innerHTML = list.map(createCardHTML).join('');
+      grid.innerHTML = list.map((p, idx) => createCardHTML(p, idx)).join('');
     }
 
     setActivePill();
@@ -458,18 +543,15 @@ window.NovaProducts = (function () {
       container.innerHTML = `
         <div class="details-grid reveal">
           <div class="details-image-card">
-            <img src="${BASE_PATH}${product.image}" alt="${name}">
+            <img src="${BASE_PATH}${product.image}" alt="${name}" width="520" height="520">
           </div>
           <div class="details-info">
+            <div class="product-brand">${product.brand}</div>
             <div class="product-category">${cat}</div>
             <h1 class="details-title">${name}</h1>
             <div class="details-price-row">
-              <span class="details-price">$${product.price.toFixed(2)}</span>
-              <span class="badge badge-green">${t('details_in_stock')}</span>
-              <span class="product-rating">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                ${product.rating.toFixed(1)}
-              </span>
+              <span class="details-price">${formatProductPrice(product.price)}</span>
+              <span class="badge badge-cyan">${t('details_in_stock')}</span>
             </div>
             <p class="details-description">${desc}</p>
             <div class="purchase-row">
@@ -481,8 +563,8 @@ window.NovaProducts = (function () {
               <button type="button" class="btn btn-primary btn-lg" data-add-to-cart="${product.id}" data-qty-source="#details-qty">
                 ${t('btn_add_cart')}
               </button>
-              <a href="${BASE_PATH}pages/products.html" class="btn btn-outline btn-lg">
-                ${t('details_back_to_products')}
+              <a href="${product.manufacturerUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+                ${t('official_source')} ↗
               </a>
             </div>
             <div class="specs-card">
@@ -505,7 +587,7 @@ window.NovaProducts = (function () {
         const sameCat = window.NOVA_PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id);
         const others = window.NOVA_PRODUCTS.filter((p) => p.category !== product.category && p.id !== product.id);
         const related = [...sameCat, ...others].slice(0, 4);
-        relatedGrid.innerHTML = related.map(createCardHTML).join('');
+        relatedGrid.innerHTML = related.map((p, idx) => createCardHTML(p, idx)).join('');
       }
     }
 
@@ -514,11 +596,21 @@ window.NovaProducts = (function () {
   }
 
   function init() {
+    initHeroCarousel();
     renderFeatured();
     initCatalogPage();
     initDetailsPage();
+
+    document.addEventListener('click', (e) => {
+      const wishBtn = e.target.closest('[data-wishlist-btn]');
+      if (wishBtn) {
+        e.preventDefault();
+        toggleWishlist(wishBtn.getAttribute('data-wishlist-btn'));
+      }
+    });
+
     document.addEventListener('nova:langchange', renderFeatured);
   }
 
-  return { init, createCardHTML };
+  return { init, createCardHTML, formatProductPrice };
 })();

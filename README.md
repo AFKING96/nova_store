@@ -59,8 +59,12 @@ NOVA-STORE/
 │   ├── contact.js
 │   └── main.js
 │
+├── public/
+│   └── images/
+│       └── products/  (8 official WebP product images)
+│
 ├── assets/
-│   ├── images/        (14 studio product & brand JPEG images)
+│   ├── images/        (hero & studio lifestyle images)
 │   ├── videos/        (nova-promo.mp4 — H.264/AAC 1280×720)
 │   ├── audio/         (nova-audio-preview.mp3 — stereo 192 kbps)
 │   └── icons/         (favicon.svg)
@@ -129,9 +133,9 @@ All media assets are **stored locally inside `assets/`** so they load reliably o
 - **Images (`assets/images/`):** 14 custom studio product and lifestyle images generated specifically for NOVA STORE (`hero-banner.jpg`, `about-studio.jpg`, and 12 individual product photographs).
 - **Audio (`assets/audio/nova-audio-preview.mp3`):** 24-second studio voice-over narration (`edge-tts`, `en-US-ChristopherNeural`) mixed over our custom ambient stereo pad bed using FFmpeg (192 kbps MP3).
 - **Video (`assets/videos/nova-promo.mp4`):** 24-second 1280×720 H.264/AAC promotional showcase film created with FFmpeg combining NOVA STORE studio photography, smooth Ken Burns motion, crossfade transitions, and the synced brand voice-over narration.
-- **Icons (`assets/icons/favicon.svg`):** Custom inline vector brand icon.
-
-*(Typography loads `Inter` and `Cairo` from Google Fonts with clean system font fallbacks if offline.)*
+- **Icons (`assets/icons/`):** Custom geometric SVG brand symbol (`nova-logo.svg`) and matching `favicon.svg`.
+- **Typography (Google Fonts):** `Newsreader` for English text (`font-family: 'Newsreader', Georgia, serif`) and `Cairo` for Arabic RTL text.
+- **Demonstration Data:** All product ratings, stock availability indicators, and demo shipping calculations are sample academic data.
 
 ---
 

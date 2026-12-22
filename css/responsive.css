@@ -3,26 +3,32 @@
    Desktop, Laptop, Tablet & Mobile
    ========================================================================== */
 
-/* Large Tablets / Small Laptops */
-@media (max-width: 1100px) {
-  .grid-4 {
+@media (max-width: 1120px) {
+  .categories-split {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-5 {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .benefits-strip {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .footer-grid {
-    grid-template-columns: 1.3fr 1fr 1fr;
+  .benefit-item:nth-child(2)::after {
+    display: none;
   }
 
-  .newsletter-box {
-    padding: 40px 36px;
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 }
 
-/* Tablets */
 @media (max-width: 960px) {
   .nav-links,
   .nav-auth-links {
@@ -35,7 +41,7 @@
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
     text-align: center;
   }
 
@@ -44,19 +50,56 @@
     margin-right: auto;
   }
 
-  .hero-actions,
-  .hero-stats {
+  .hero-actions {
     justify-content: center;
   }
 
-  .hero-media {
-    min-height: 260px;
+  .hero-stage-wrap {
+    flex-direction: column;
+    min-height: auto;
+    gap: 14px;
   }
 
-  .hero-product-stage {
-    max-width: 520px;
+  .hero-stage {
+    margin-inline-end: 0;
+    max-width: 300px;
   }
 
+  .hero-mini-rail {
+    position: static;
+    justify-content: center;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .hero-mini-tile:nth-child(n) {
+    animation: none;
+    transform: none;
+  }
+
+  .hero-active-meta {
+    position: static;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .hero-active-meta-line,
+  .hero-meta-bottom {
+    justify-content: center;
+  }
+
+  .promo-banner > *,
+  .media-grid > *,
+  .details-grid > *,
+  .about-split > *,
+  .auth-wrapper > *,
+  .contact-grid > *,
+  .newsletter-box > *,
+  .categories-split > * {
+    min-width: 0;
+  }
+
+  .promo-banner,
   .media-grid,
   .details-grid,
   .about-split,
@@ -66,25 +109,54 @@
     grid-template-columns: 1fr;
   }
 
-  .grid-3,
-  .grid-4 {
+  .grid-3 {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .section {
-    padding: 68px 0;
   }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
   }
 }
 
-/* Small Tablets / Large Phones */
 @media (max-width: 640px) {
-  :root {
-    --header-height: 68px;
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .container,
+  section {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .newsletter-form input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-header {
+    top: 10px;
+    padding: 0 12px;
+  }
+
+  .nav-wrapper {
+    height: 54px;
+    padding: 0 8px 0 14px;
+    gap: 8px;
+  }
+
+  .nav-left-group {
+    gap: 10px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  html[dir="rtl"] .nav-wrapper {
+    padding: 0 16px 0 10px;
   }
 
   .container {
@@ -98,44 +170,80 @@
   .section-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 28px;
+    gap: 12px;
   }
 
   .hero {
-    padding: 52px 0 64px;
+    padding: 96px 0 32px;
   }
 
-  .hero-stats {
-    gap: 20px;
+  .hero-title {
+    font-size: 2.2rem;
   }
 
-  .hero-media {
-    min-height: 220px;
+  .hero-carousel {
+    padding: 4px 0;
+    width: 100%;
+  }
+
+  .hero-stage-wrap {
+    padding: 0 34px;
+  }
+
+  .hero-stage {
+    max-width: 240px;
+  }
+
+  .hero-neon-svg {
+    display: none;
+  }
+
+  .hero-active-meta {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .hero-mini-tile {
+    width: 52px;
+    height: 52px;
+    padding: 6px;
+  }
+
+  .benefits-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-item::after {
+    display: none;
+  }
+
+  .grid-5,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
   .grid-2,
   .grid-3,
-  .grid-4,
-  .benefits-strip,
   .specs-list,
   .form-row-2 {
     grid-template-columns: 1fr;
   }
 
-  .product-actions {
-    grid-template-columns: 1fr;
+  .promo-banner {
+    padding: 32px 22px;
   }
 
-  .auth-aside,
-  .auth-card,
-  .contact-info-card,
-  .contact-form-card {
-    padding: 28px 22px;
+  .promo-collage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promo-collage-item {
+    height: 110px;
   }
 
   .newsletter-box {
-    padding: 32px 24px;
+    padding: 24px 20px;
   }
 
   .newsletter-form {
@@ -148,7 +256,7 @@
 
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .footer-bottom {
@@ -161,19 +269,17 @@
   }
 }
 
-/* Compact Mobile */
 @media (max-width: 420px) {
+  .grid-5,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
   .brand-logo {
-    font-size: 1.06rem;
+    font-size: 1.05rem;
   }
 
   .lang-toggle {
-    padding: 3px 4px 3px 8px;
-    gap: 4px;
-  }
-
-  .lang-opt {
-    padding: 3px 7px;
-    font-size: 0.72rem;
+    padding: 0 9px;
   }
 }

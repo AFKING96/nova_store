@@ -69,7 +69,7 @@ window.NovaAuth = (function () {
         `;
       } else {
         slot.innerHTML = `
-          <a href="${BASE_PATH}pages/signin.html" class="btn btn-outline btn-sm">${t('nav_signin')}</a>
+          <a href="${BASE_PATH}pages/signin.html" class="btn btn-nav-glass btn-sm">${t('nav_signin')}</a>
           <a href="${BASE_PATH}pages/signup.html" class="btn btn-primary btn-sm">${t('nav_signup')}</a>
         `;
       }

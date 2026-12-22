@@ -1,9 +1,9 @@
 /* ==========================================================================
-   NOVA STORE — Forms, Contact, Sign In & Sign Up Styles
+   NOVA STORE — Dark Glass Forms, Contact, Sign In & Sign Up Styles
    ========================================================================== */
 
 .auth-section {
-  padding: 64px 0 88px;
+  padding: 118px 0 88px;
 }
 
 .auth-wrapper {
@@ -13,39 +13,34 @@
   grid-template-columns: 0.95fr 1.05fr;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-aside {
-  background: linear-gradient(155deg, var(--color-primary) 0%, #1E3A8A 100%);
-  color: #FFFFFF;
+  background: radial-gradient(circle at 20% 20%, rgba(145, 77, 255, 0.34) 0%, transparent 55%),
+              linear-gradient(155deg, #101832 0%, #070B1D 100%);
+  color: var(--color-text);
   padding: 48px 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
-}
-
-.auth-aside .brand-logo {
-  color: #FFFFFF;
-}
-
-.auth-aside .brand-logo .accent {
-  color: var(--color-accent);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .auth-aside h2 {
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.2;
   margin-bottom: 14px;
 }
 
 .auth-aside p {
-  color: #CBD5E1;
-  font-size: 0.96rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
@@ -59,47 +54,48 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.9rem;
-  color: #E2E8F0;
+  font-size: 0.88rem;
+  color: var(--color-text);
 }
 
 .auth-highlights li svg {
-  color: var(--color-accent);
+  color: var(--color-lime);
   flex-shrink: 0;
 }
 
 .auth-card {
   padding: 48px 44px;
+  background-color: var(--color-surface);
 }
 
 .auth-card-header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .auth-card-header h1 {
-  font-size: 1.7rem;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-text);
   margin-bottom: 6px;
 }
 
 .auth-card-header p {
   color: var(--color-text-muted);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
 }
 
 .demo-banner {
   background-color: var(--color-warning-bg);
-  border: 1px solid #FDE68A;
-  color: #92400E;
+  border: 1px solid rgba(194, 255, 50, 0.35);
+  color: var(--color-lime);
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.82rem;
   line-height: 1.5;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
-/* Form Elements */
 .form-stack {
   display: flex;
   flex-direction: column;
@@ -119,21 +115,21 @@
 }
 
 .form-label {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .form-control {
   width: 100%;
   height: 46px;
   padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: var(--color-bg);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--color-text);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 textarea.form-control {
@@ -145,18 +141,16 @@ textarea.form-control {
 
 .form-control:focus {
   outline: none;
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-  background-color: var(--color-surface);
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 3px rgba(194, 255, 50, 0.16);
 }
 
 .form-control.is-invalid {
   border-color: var(--color-danger);
-  background-color: var(--color-danger-bg);
 }
 
 .form-control.is-valid {
-  border-color: var(--color-success);
+  border-color: var(--color-cyan);
 }
 
 .field-error {
@@ -165,7 +159,6 @@ textarea.form-control {
   min-height: 16px;
 }
 
-/* Password Input Wrapper */
 .password-wrapper {
   position: relative;
 }
@@ -186,18 +179,16 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   color: var(--color-text-muted);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .password-toggle:hover {
-  background-color: var(--color-surface-alt);
-  color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
 }
 
-/* Password Strength Meter */
 .strength-meter {
   height: 6px;
-  background-color: var(--color-surface-alt);
+  background-color: var(--color-bg);
   border-radius: 99px;
   overflow: hidden;
   margin-top: 4px;
@@ -211,28 +202,26 @@ textarea.form-control {
 }
 
 .strength-bar.weak { width: 33%; background-color: var(--color-danger); }
-.strength-bar.medium { width: 66%; background-color: var(--color-warning); }
-.strength-bar.strong { width: 100%; background-color: var(--color-success); }
+.strength-bar.medium { width: 66%; background-color: var(--color-purple); }
+.strength-bar.strong { width: 100%; background-color: var(--color-lime); }
 
 .strength-label {
   font-size: 0.78rem;
   color: var(--color-text-muted);
 }
 
-/* Checkbox Row */
 .form-options {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
 .checkbox-label {
   display: inline-flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--color-text-muted);
   cursor: pointer;
 }
@@ -241,12 +230,11 @@ textarea.form-control {
   width: 17px;
   height: 17px;
   margin-top: 2px;
-  accent-color: var(--color-secondary);
-  flex-shrink: 0;
+  accent-color: var(--color-lime);
 }
 
 .form-link {
-  color: var(--color-secondary);
+  color: var(--color-lime);
   font-weight: 600;
   font-size: 0.88rem;
 }
@@ -255,36 +243,33 @@ textarea.form-control {
   text-decoration: underline;
 }
 
-/* Alert Box */
 .form-alert {
   padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
   font-weight: 500;
   display: none;
   margin-bottom: 18px;
 }
 
-.form-alert.show {
-  display: block;
-}
+.form-alert.show { display: block; }
 
 .form-alert.alert-success {
   background-color: var(--color-success-bg);
-  color: var(--color-success);
-  border: 1px solid #A7F3D0;
+  color: var(--color-cyan);
+  border: 1px solid rgba(66, 230, 223, 0.35);
 }
 
 .form-alert.alert-error {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
-  border: 1px solid #FECACA;
+  border: 1px solid rgba(251, 113, 133, 0.35);
 }
 
 .auth-footer-links {
   margin-top: 22px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
   font-size: 0.9rem;
   color: var(--color-text-muted);
@@ -297,27 +282,29 @@ textarea.form-control {
 .contact-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 36px;
+  gap: 32px;
   align-items: start;
 }
 
 .contact-info-card {
-  background-color: var(--color-primary);
-  color: #FFFFFF;
-  border-radius: var(--radius-xl);
-  padding: 36px;
+  background: radial-gradient(circle at 20% 20%, rgba(145, 77, 255, 0.28) 0%, transparent 55%),
+              var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: 34px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
 .contact-info-card h2 {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--color-text);
 }
 
 .contact-info-card > p {
-  color: #CBD5E1;
+  color: var(--color-text-muted);
   font-size: 0.94rem;
 }
 
@@ -337,8 +324,8 @@ textarea.form-control {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background-color: rgba(56, 189, 248, 0.14);
-  color: var(--color-accent);
+  background-color: rgba(194, 255, 50, 0.12);
+  color: var(--color-lime);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -347,32 +334,31 @@ textarea.form-control {
 
 .contact-detail-item strong {
   display: block;
-  font-size: 0.92rem;
-  color: #FFFFFF;
+  font-size: 0.9rem;
+  color: var(--color-text);
 }
 
 .contact-detail-item span {
-  font-size: 0.88rem;
-  color: #CBD5E1;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
 }
 
 .contact-form-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: 36px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 22px;
+  padding: 34px;
 }
 
 .contact-form-card h2 {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-text);
   margin-bottom: 6px;
 }
 
 .contact-form-card > p {
   color: var(--color-text-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   margin-bottom: 20px;
 }

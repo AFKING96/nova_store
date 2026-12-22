@@ -33,6 +33,9 @@ window.NovaCart = (function () {
   }
 
   function formatMoney(amount) {
+    if (amount === null || amount === undefined || amount === '') {
+      return window.NovaLang ? window.NovaLang.t('price_pending') : 'Price: Pending';
+    }
     return '$' + Number(amount || 0).toFixed(2);
   }
 
@@ -222,11 +225,17 @@ window.NovaCart = (function () {
 
     footer.style.display = 'block';
     let subtotal = 0;
+    let hasPendingPrice = false;
 
     body.innerHTML = validItems
       .map(({ entry, product }) => {
-        const lineTotal = product.price * entry.qty;
-        subtotal += lineTotal;
+        const hasPrice = product.price !== null && product.price !== undefined && product.price !== '';
+        const lineTotal = hasPrice ? product.price * entry.qty : null;
+        if (hasPrice) {
+          subtotal += lineTotal;
+        } else {
+          hasPendingPrice = true;
+        }
         const name = lang === 'ar' ? product.name_ar : product.name_en;
         return `
           <div class="cart-item" data-item-id="${product.id}">
@@ -235,7 +244,7 @@ window.NovaCart = (function () {
               <div class="cart-item-top">
                 <div>
                   <a href="${BASE_PATH}pages/product-details.html?id=${product.id}" class="cart-item-name">${name}</a>
-                  <div class="cart-item-unit">${formatMoney(product.price)} ${t('cart_unit_each')}</div>
+                  <div class="cart-item-unit">${hasPrice ? `${formatMoney(product.price)} ${t('cart_unit_each')}` : t('price_pending')}</div>
                 </div>
                 <button type="button" class="cart-remove-btn" data-cart-remove="${product.id}" aria-label="${t('cart_remove')} ${name}" title="${t('cart_remove')}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
@@ -247,7 +256,7 @@ window.NovaCart = (function () {
                   <span>${entry.qty}</span>
                   <button type="button" data-cart-inc="${product.id}" aria-label="Increase quantity">+</button>
                 </div>
-                <span class="cart-item-price">${formatMoney(lineTotal)}</span>
+                <span class="cart-item-price">${hasPrice ? formatMoney(lineTotal) : t('price_pending')}</span>
               </div>
             </div>
           </div>
@@ -255,13 +264,15 @@ window.NovaCart = (function () {
       })
       .join('');
 
-    const shippingCost = subtotal >= 99 ? 0 : 9.99;
+    const shippingCost = subtotal >= 99 || hasPendingPrice ? 0 : 9.99;
     const total = subtotal + shippingCost;
+    const summaryText = hasPendingPrice && subtotal === 0 ? t('price_pending') : formatMoney(subtotal);
+    const totalText = hasPendingPrice && subtotal === 0 ? t('price_pending') : formatMoney(total);
 
     footer.innerHTML = `
       <div class="cart-summary-row">
         <span>${t('cart_subtotal')}</span>
-        <strong>${formatMoney(subtotal)}</strong>
+        <strong>${summaryText}</strong>
       </div>
       <div class="cart-summary-row">
         <span>${t('cart_shipping')}</span>
@@ -269,7 +280,7 @@ window.NovaCart = (function () {
       </div>
       <div class="cart-summary-total">
         <span>${t('cart_total')}</span>
-        <span>${formatMoney(total)}</span>
+        <span>${totalText}</span>
       </div>
       <div class="cart-footer-actions">
         <button type="button" class="btn btn-primary btn-block" id="cart-checkout-btn">${t('cart_checkout_btn')}</button>
