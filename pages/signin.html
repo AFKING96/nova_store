@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
@@ -19,14 +20,14 @@
     <div class="nav-wrapper">
       <div class="nav-left-group">
         <a href="../index.html" class="brand-logo">
-        <span>NOVA <span class="accent">STORE</span></span>
-      </a>
+          <span>NOVA <span class="accent">STORE</span></span>
+        </a>
         <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
-        <a href="products.html" class="nav-link" data-i18n="nav_products">Products</a>
-        <a href="about.html" class="nav-link" data-i18n="nav_about">About Us</a>
-        <a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact Us</a>
-      </nav>
+          <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="products.html" class="nav-link" data-i18n="nav_products">Products</a>
+          <a href="about.html" class="nav-link" data-i18n="nav_about">About Us</a>
+          <a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact Us</a>
+        </nav>
       </div>
       <div class="nav-actions">
         <div class="lang-dropdown">
@@ -44,7 +45,7 @@
           </div>
         </div>
         <button type="button" class="cart-btn" data-cart-open data-i18n-aria="nav_cart" aria-label="Shopping Cart">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="cart-badge" data-cart-count>0</span>
         </button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="open_menu" aria-label="Toggle navigation menu">
@@ -71,23 +72,23 @@
           <aside class="auth-aside">
             <div>
               <a href="../index.html" class="brand-logo" style="margin-bottom: 28px;">
-        <span>NOVA <span class="accent">STORE</span></span>
+                <span>NOVA <span class="accent">STORE</span></span>
               </a>
               <h2 data-i18n="signin_aside_title">Welcome back to NOVA.</h2>
-              <p data-i18n="signin_aside_desc">Sign in to access your demo profile, view saved cart items, and explore our latest minimalist tech releases.</p>
+              <p data-i18n="signin_aside_desc">Sign in to access your account, manage your saved cart and wishlist, and track new releases.</p>
             </div>
             <ul class="auth-highlights">
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="auth_hl_1">Persistent cart saved in LocalStorage</span>
+                <span data-i18n="auth_hl_1">Synced shopping cart and wishlist</span>
               </li>
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="auth_hl_2">Full English &amp; Arabic RTL support</span>
+                <span data-i18n="auth_hl_2">Full English &amp; Arabic experience</span>
               </li>
               <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="auth_hl_3">Client-side validation &amp; password checks</span>
+                <span data-i18n="auth_hl_3">Fast checkout &amp; order updates</span>
               </li>
             </ul>
           </aside>
@@ -96,10 +97,6 @@
             <div class="auth-card-header">
               <h1 data-i18n="signin_title">Sign In</h1>
               <p data-i18n="signin_subtitle">Enter your credentials to continue.</p>
-            </div>
-
-            <div class="demo-banner" data-i18n="auth_demo_notice">
-              Academic Demo Notice: Authentication is simulated using browser LocalStorage for university demonstration only. It is NOT production-secure.
             </div>
 
             <div class="form-alert" id="signin-alert" role="status" aria-live="polite"></div>
@@ -127,6 +124,7 @@
                   <input type="checkbox" id="signin-remember">
                   <span data-i18n="remember_me">Remember me</span>
                 </label>
+                <button type="button" class="form-link" id="forgot-password-btn" data-i18n="forgot_password">Forgot password?</button>
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="btn_signin">Sign In</button>
@@ -146,7 +144,6 @@
     <div class="container">
       <div class="footer-bottom" style="border-top: none;">
         <p data-i18n="footer_rights">© 2026 NOVA STORE. All rights reserved.</p>
-        <p class="footer-bottom-note" data-i18n="footer_academic_note">Academic frontend demonstration — HTML5, CSS3 &amp; Vanilla JavaScript.</p>
       </div>
     </div>
   </footer>

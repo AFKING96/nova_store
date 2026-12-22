@@ -730,13 +730,14 @@ html[dir="rtl"] .nav-wrapper {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 370px;
+  max-width: 390px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-inline-end: 135px;
+  margin: 0 auto;
   animation: heroProductFloat 5.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes heroProductFloat {
@@ -747,11 +748,11 @@ html[dir="rtl"] .nav-wrapper {
 .hero-stage::before {
   content: '';
   position: absolute;
-  width: 72%;
-  height: 72%;
+  width: 78%;
+  height: 78%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(194, 255, 50, 0.24) 0%, rgba(145, 77, 255, 0.14) 45%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(circle, rgba(194, 255, 50, 0.28) 0%, rgba(145, 77, 255, 0.16) 46%, transparent 72%);
+  filter: blur(30px);
   pointer-events: none;
 }
 
@@ -762,72 +763,49 @@ html[dir="rtl"] .nav-wrapper {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: opacity 240ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 26px 38px rgba(4, 7, 18, 0.72));
+  transition: opacity 260ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 28px 42px rgba(4, 7, 18, 0.78));
 }
 
 .hero-stage img.is-switching {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
-/* 4 Floating Diagonal Secondary Product Cards */
+/* Pure Transparent Floating Product Cutouts Along the Orbit (No Boxes/Frames) */
 .hero-mini-rail {
   position: absolute;
-  inset-inline-end: 4px;
-  top: 34px;
-  z-index: 3;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.hero-mini-tile {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  padding: 9px;
-  background: rgba(16, 24, 50, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(145, 77, 255, 0.55);
-  box-shadow: 0 10px 24px rgba(4, 7, 18, 0.45);
+.hero-orbit-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  will-change: transform, opacity;
+  transition: filter var(--transition-fast);
 }
 
-.hero-mini-tile:nth-child(1) {
-  border-color: rgba(66, 230, 223, 0.65);
-  animation: tileFloat1 4.6s ease-in-out infinite;
-}
-.hero-mini-tile:nth-child(2) {
-  border-color: rgba(145, 77, 255, 0.68);
-  animation: tileFloat2 5.2s ease-in-out infinite;
-}
-.hero-mini-tile:nth-child(3) {
-  border-color: rgba(66, 230, 223, 0.65);
-  animation: tileFloat3 4.9s ease-in-out infinite;
-}
-.hero-mini-tile:nth-child(4) {
-  border-color: rgba(194, 255, 50, 0.72);
-  animation: tileFloat4 5.4s ease-in-out infinite;
+.hero-orbit-item:hover {
+  filter: drop-shadow(0 0 18px rgba(194, 255, 50, 0.7));
 }
 
-@keyframes tileFloat1 { 0%, 100% { transform: translateY(30px); } 50% { transform: translateY(22px); } }
-@keyframes tileFloat2 { 0%, 100% { transform: translateY(8px); }  50% { transform: translateY(0px); } }
-@keyframes tileFloat3 { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(-22px); } }
-@keyframes tileFloat4 { 0%, 100% { transform: translateY(-34px); } 50% { transform: translateY(-42px); } }
-
-.hero-mini-tile:hover {
-  border-color: var(--color-lime);
-  box-shadow: 0 0 22px rgba(194, 255, 50, 0.35);
-}
-
-.hero-mini-tile img {
+.hero-orbit-item img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(4, 7, 18, 0.75));
 }
 
 /* Active Product Info (bottom-right of showcase) */

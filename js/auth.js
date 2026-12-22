@@ -121,6 +121,13 @@ window.NovaAuth = (function () {
     const emailInput = document.getElementById('signin-email');
     const passwordInput = document.getElementById('signin-password');
     const rememberInput = document.getElementById('signin-remember');
+    const forgotBtn = document.getElementById('forgot-password-btn');
+
+    if (forgotBtn) {
+      forgotBtn.addEventListener('click', () => {
+        showAlert('signin-alert', t('forgot_password_notice'), 'success');
+      });
+    }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();

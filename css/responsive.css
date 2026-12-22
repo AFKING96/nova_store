@@ -61,20 +61,12 @@
   }
 
   .hero-stage {
-    margin-inline-end: 0;
-    max-width: 300px;
+    max-width: 310px;
   }
 
-  .hero-mini-rail {
-    position: static;
-    justify-content: center;
-    margin-top: 4px;
-    flex-wrap: wrap;
-  }
-
-  .hero-mini-tile:nth-child(n) {
-    animation: none;
-    transform: none;
+  .hero-orbit-item {
+    width: 66px;
+    height: 66px;
   }
 
   .hero-active-meta {
@@ -188,25 +180,21 @@
 
   .hero-stage-wrap {
     padding: 0 34px;
+    min-height: 310px;
   }
 
   .hero-stage {
     max-width: 240px;
   }
 
-  .hero-neon-svg {
-    display: none;
+  .hero-orbit-item {
+    width: 54px;
+    height: 54px;
   }
 
   .hero-active-meta {
     min-width: 0;
     width: 100%;
-  }
-
-  .hero-mini-tile {
-    width: 52px;
-    height: 52px;
-    padding: 6px;
   }
 
   .benefits-strip {

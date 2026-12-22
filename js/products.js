@@ -322,10 +322,16 @@ window.NovaProducts = (function () {
     const miniRail = document.getElementById('hero-mini-rail');
     if (!imgEl || !dotsWrap) return;
 
-    // Order hero slides starting with Beats Studio Pro (id=6), then Smartwatch, Earbuds, Mouse, Keyboard
     const heroIds = [6, 8, 7, 1, 2];
     const slides = heroIds.map((id) => window.NOVA_PRODUCTS.find((p) => p.id === id)).filter(Boolean);
     let activeIdx = 0;
+    let orbitPaused = false;
+    let orbitPhase = 0;
+    let lastTs = null;
+    let rafId = null;
+
+    const stageWrap = imgEl.closest('.hero-stage-wrap');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function renderDots() {
       dotsWrap.innerHTML = slides
@@ -334,6 +340,54 @@ window.NovaProducts = (function () {
             `<button type="button" class="carousel-dot ${i === activeIdx ? 'active' : ''}" data-hero-dot="${i}" aria-label="${p.name_en}"></button>`
         )
         .join('');
+    }
+
+    function positionOrbitItems() {
+      if (!miniRail || !stageWrap) return;
+      const items = miniRail.querySelectorAll('.hero-orbit-item');
+      const rect = stageWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      // Match SVG ellipse (cx=350/680, cy=215/390, rx=285/680, ry=92/390, rot=-16deg)
+      const cx = rect.width * (350 / 680);
+      const cy = rect.height * (215 / 390);
+      const rx = rect.width * (285 / 680);
+      const ry = rect.height * (92 / 390);
+      const rot = (-16 * Math.PI) / 180;
+      const cosR = Math.cos(rot);
+      const sinR = Math.sin(rot);
+
+      items.forEach((item, idx) => {
+        const theta = orbitPhase + (idx * Math.PI * 2) / items.length;
+        const x0 = rx * Math.cos(theta);
+        const y0 = ry * Math.sin(theta);
+
+        const x = cx + x0 * cosR - y0 * sinR;
+        const y = cy + x0 * sinR + y0 * cosR;
+
+        // Depth cue: front half (sin(theta) > 0) appears larger & in front of main product
+        const depth = Math.sin(theta);
+        const scale = 0.72 + (depth + 1) * 0.22; // 0.72 -> 1.16
+        const opacity = 0.64 + (depth + 1) * 0.18; // 0.64 -> 1.0
+        const z = depth >= 0 ? 3 : 1;
+
+        const halfW = item.offsetWidth / 2;
+        const halfH = item.offsetHeight / 2;
+        item.style.zIndex = String(z);
+        item.style.opacity = opacity.toFixed(2);
+        item.style.transform = `translate3d(${(x - halfW).toFixed(1)}px, ${(y - halfH).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      });
+    }
+
+    function tickOrbit(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (!orbitPaused) {
+        orbitPhase += dt * 0.42; // smooth, unhurried orbital speed
+        positionOrbitItems();
+      }
+      rafId = requestAnimationFrame(tickOrbit);
     }
 
     function renderMiniRail() {
@@ -346,12 +400,13 @@ window.NovaProducts = (function () {
         .map(({ idx, product }) => {
           const label = getLang() === 'ar' ? product.name_ar : product.name_en;
           return `
-            <button type="button" class="hero-mini-tile" data-hero-dot="${idx}" aria-label="${label}">
-              <img src="${BASE_PATH}${product.image}" alt="${label}" width="54" height="54">
+            <button type="button" class="hero-orbit-item" data-hero-dot="${idx}" aria-label="${label}" title="${label}">
+              <img src="${BASE_PATH}${product.image}" alt="${label}" width="82" height="82">
             </button>
           `;
         })
         .join('');
+      positionOrbitItems();
     }
 
     function showSlide(nextIdx, animate = true) {
@@ -395,8 +450,18 @@ window.NovaProducts = (function () {
       });
     }
 
+    if (stageWrap) {
+      stageWrap.addEventListener('mouseenter', () => { orbitPaused = true; });
+      stageWrap.addEventListener('mouseleave', () => { orbitPaused = false; });
+    }
+
+    window.addEventListener('resize', positionOrbitItems);
     document.addEventListener('nova:langchange', () => showSlide(activeIdx, false));
     showSlide(0, false);
+
+    if (!prefersReducedMotion && !rafId) {
+      rafId = requestAnimationFrame(tickOrbit);
+    }
   }
 
   function renderFeatured() {

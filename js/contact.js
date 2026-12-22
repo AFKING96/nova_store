@@ -69,7 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!valid) return;
 
-    // Save locally strictly as a frontend academic demo
+    const submitBtn = document.getElementById('contact-submit-btn');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('btn_sending');
+    }
+
     try {
       const saved = JSON.parse(localStorage.getItem('nova_store_messages') || '[]');
       saved.push({
@@ -84,12 +89,17 @@ document.addEventListener('DOMContentLoaded', () => {
       // Ignore storage quota errors
     }
 
-    if (alertBox) {
-      alertBox.className = 'form-alert show alert-success';
-      alertBox.textContent = t('contact_success');
-    }
-
-    form.reset();
-    form.querySelectorAll('.is-valid').forEach((el) => el.classList.remove('is-valid'));
+    setTimeout(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('btn_send_message');
+      }
+      if (alertBox) {
+        alertBox.className = 'form-alert show alert-success';
+        alertBox.textContent = t('contact_success');
+      }
+      form.reset();
+      form.querySelectorAll('.is-valid').forEach((el) => el.classList.remove('is-valid'));
+    }, 380);
   });
 });
