@@ -7,12 +7,23 @@
   <title>NOVA STORE — Precision Tech. Designed for Every Day.</title>
   <meta name="description"
     content="NOVA STORE offers premium wireless headphones, earbuds, smartwatches, mechanical keyboards, and ergonomic mice.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://novastore.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NOVA STORE">
+  <meta property="og:title" content="NOVA STORE — Precision Tech. Designed for Every Day.">
+  <meta property="og:description" content="NOVA STORE — Online electronics and technology accessories store offering headphones, smartwatches, keyboards, mice, and wireless audio.">
+  <meta property="og:url" content="https://novastore.example.com/">
+  <meta property="og:image" content="https://novastore.example.com/assets/images/hero-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOVA STORE — Precision Tech. Designed for Every Day.">
+  <meta name="twitter:description" content="NOVA STORE — Online electronics and technology accessories store offering headphones, smartwatches, keyboards, mice, and wireless audio.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"NOVA STORE","url":"https://novastore.example.com/","description":"Online technology and electronics accessories store."}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -89,16 +100,15 @@
   </nav>
 
   <main id="main-content">
-    <!-- B. Hero Section -->
+    <!-- B. Hero Section — Cinematic Studio Showcase -->
     <section class="hero">
-      <div class="hero-ambient-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div class="reveal">
             <span class="hero-eyebrow" data-i18n="hero_badge">Next-Gen Essentials</span>
             <h1 class="hero-title">
               <span data-i18n="hero_title_1">Precision Tech.</span><br>
-              <span>Designed for</span><br>
+              <span data-i18n="hero_title_mid">Designed for</span><br>
               <span class="text-accent" data-i18n="hero_title_2">Every Day.</span>
             </h1>
             <p class="hero-description" data-i18n="hero_desc">
@@ -106,68 +116,48 @@
             </p>
             <div class="hero-actions">
               <a href="pages/product-details.html?id=6" id="hero-shop-cta" class="btn btn-primary btn-lg">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span data-i18n="hero_cta_shop">Shop Now</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a href="#media-showcase" class="btn btn-ghost-light btn-lg">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                <span data-i18n="hero_cta_preview">Watch Preview</span>
-              </a>
+              <a href="#media-showcase" class="btn btn-ghost-light btn-lg" data-i18n="hero_cta_preview">Watch Preview</a>
             </div>
           </div>
 
-          <div class="hero-carousel reveal">
-            <div class="hero-stage-wrap">
-              <span class="hero-watermark" aria-hidden="true">NOVA<br>STORE</span>
-
-              <!-- Real Animated SVG Neon Light Trail -->
-              <svg class="hero-neon-svg" viewBox="0 0 680 390" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="neonTrailGrad" x1="0%" y1="50%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#42E6DF" stop-opacity="0"/>
-                    <stop offset="35%" stop-color="#C2FF32" stop-opacity="1"/>
-                    <stop offset="75%" stop-color="#C2FF32" stop-opacity="0.9"/>
-                    <stop offset="100%" stop-color="#914DFF" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <ellipse class="neon-orbit-base" cx="350" cy="215" rx="285" ry="92" transform="rotate(-16 350 215)" />
-                <ellipse class="neon-orbit-trail" cx="350" cy="215" rx="285" ry="92" transform="rotate(-16 350 215)" />
-              </svg>
-
-              <div class="hero-stage">
+          <div class="hero-showcase reveal">
+            <div class="hero-stage-frame" id="hero-stage-frame">
+              <span class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></span>
+              <div class="hero-stage" id="hero-stage">
                 <img id="hero-carousel-img"
-                     src="public/images/products/black-01-studiopro.jpg.large.2x.webp"
-                     width="370"
-                     height="370"
+                     src="assets/images/products/black-01-studiopro.jpg.large.2x.webp"
+                     width="410"
+                     height="390"
                      alt="Beats Studio Pro">
               </div>
 
-              <div class="hero-mini-rail" id="hero-mini-rail"></div>
+              <button type="button" class="hero-arrow-btn hero-arrow-prev" id="hero-prev" data-i18n-aria="hero_prev_aria" aria-label="Previous featured product">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="hero-arrow-btn hero-arrow-next" id="hero-next" data-i18n-aria="hero_next_aria" aria-label="Next featured product">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
 
-              <div class="hero-active-meta" aria-live="polite">
-                <div class="hero-active-meta-line">
-                  <strong id="hero-product-name">Beats Studio Pro</strong>
-                </div>
-                <span class="hero-meta-cat" id="hero-product-cat">Wireless Headphones</span>
-                <div class="hero-meta-bottom">
-                  <span class="hero-meta-price" id="hero-product-price">$299</span>
-                  <span class="hero-meta-rating">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <div class="hero-showcase-footer">
+              <div class="hero-caption" aria-live="polite">
+                <strong class="hero-caption-name" id="hero-product-name">Beats Studio Pro</strong>
+                <div class="hero-caption-sub">
+                  <span id="hero-product-cat">Wireless Headphones</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="hero-caption-price" id="hero-product-price">$299</span>
+                  <span class="hero-caption-rating">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <span id="hero-product-rating">4.9 (2.5K+ Reviews)</span>
                   </span>
                 </div>
               </div>
 
-              <button type="button" class="carousel-arrow-btn carousel-arrow-prev" id="hero-prev" data-i18n-aria="hero_prev_aria" aria-label="Previous featured product">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button type="button" class="carousel-arrow-btn carousel-arrow-next" id="hero-next" data-i18n-aria="hero_next_aria" aria-label="Next featured product">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
+              <div class="hero-thumb-strip" id="hero-thumb-strip" role="tablist" aria-label="Featured products"></div>
             </div>
-
-            <div class="carousel-dots" id="hero-dots" role="tablist" aria-label="Featured products"></div>
           </div>
         </div>
       </div>
@@ -228,7 +218,7 @@
         <div class="grid-5" data-reveal>
           <a href="pages/products.html?category=headphones" class="category-card">
             <div class="category-thumb">
-              <img src="public/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Headphones" width="120" height="112" loading="lazy">
+              <img src="assets/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Headphones" width="120" height="112" loading="lazy">
             </div>
             <div class="category-card-footer">
               <div>
@@ -241,7 +231,7 @@
 
           <a href="pages/products.html?category=earbuds" class="category-card">
             <div class="category-thumb">
-              <img src="public/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp" alt="Earbuds" width="120" height="112" loading="lazy">
+              <img src="assets/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp" alt="Earbuds" width="120" height="112" loading="lazy">
             </div>
             <div class="category-card-footer">
               <div>
@@ -254,7 +244,7 @@
 
           <a href="pages/products.html?category=smartwatches" class="category-card">
             <div class="category-thumb">
-              <img src="public/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Smartwatches" width="120" height="112" loading="lazy">
+              <img src="assets/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Smartwatches" width="120" height="112" loading="lazy">
             </div>
             <div class="category-card-footer">
               <div>
@@ -267,7 +257,7 @@
 
           <a href="pages/products.html?category=keyboards" class="category-card">
             <div class="category-thumb">
-              <img src="public/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp" alt="Keyboards" width="120" height="112" loading="lazy">
+              <img src="assets/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp" alt="Keyboards" width="120" height="112" loading="lazy">
             </div>
             <div class="category-card-footer">
               <div>
@@ -280,7 +270,7 @@
 
           <a href="pages/products.html?category=mice" class="category-card">
             <div class="category-thumb">
-              <img src="public/images/products/mx-master-4-graphite-top-angle-gallery-1.webp" alt="Mice" width="120" height="112" loading="lazy">
+              <img src="assets/images/products/mx-master-4-graphite-top-angle-gallery-1.webp" alt="Mice" width="120" height="112" loading="lazy">
             </div>
             <div class="category-card-footer">
               <div>
@@ -328,16 +318,16 @@
           </div>
           <div class="promo-collage">
             <div class="promo-collage-item">
-              <img src="public/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Apple Watch SE 3" width="140" height="140" loading="lazy">
+              <img src="assets/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Apple Watch SE 3" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="public/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Beats Studio Pro" width="140" height="140" loading="lazy">
+              <img src="assets/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Beats Studio Pro" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="public/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp" alt="Beats Powerbeats Pro 2" width="140" height="140" loading="lazy">
+              <img src="assets/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp" alt="Beats Powerbeats Pro 2" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="public/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp" alt="Logitech G PRO X TKL" width="140" height="140" loading="lazy">
+              <img src="assets/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp" alt="Logitech G PRO X TKL" width="140" height="140" loading="lazy">
             </div>
           </div>
         </div>
@@ -400,13 +390,29 @@
         <div class="media-grid" data-reveal>
           <figure class="video-card">
             <div class="video-stage">
-              <video id="nova-promo-video" controls preload="metadata" poster="assets/images/hero-banner.jpg">
+              <video id="nova-promo-video" preload="none" playsinline muted poster="assets/images/hero-banner.jpg">
                 <source src="assets/videos/nova-promo.mp4" type="video/mp4">
                 Your browser does not support HTML5 video playback.
               </video>
+              <audio id="nova-promo-vo" preload="none">
+                <source src="assets/audio/nova-arabic-vo.mp3" type="audio/mpeg">
+              </audio>
               <div class="video-play-overlay" id="video-play-overlay">
                 <button type="button" class="video-play-trigger" id="video-play-trigger" data-i18n-aria="video_play_label" aria-label="Play promotional video">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+              </div>
+              <div class="video-custom-controls" id="video-custom-controls">
+                <button type="button" class="video-ctrl-btn" id="video-ctrl-play" aria-label="Play or pause video">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <div class="video-progress-wrap">
+                  <input type="range" id="video-seek-range" class="audio-range video-seek-range" min="0" max="100" step="0.1" value="0" aria-label="Video playback progress">
+                </div>
+                <span class="video-time-label"><span id="video-current-time">0:00</span> / <span id="video-duration-time">0:00</span></span>
+                <span class="video-vo-pill" data-i18n="video_vo_pill">AR Voice-Over</span>
+                <button type="button" class="video-ctrl-btn" id="video-ctrl-mute" aria-label="Mute or unmute voice-over">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 </button>
               </div>
             </div>
@@ -418,9 +424,9 @@
 
           <div class="audio-card" id="nova-audio-card">
             <div>
-              <span class="badge badge-lime" data-i18n="audio_badge">Studio Voice-Over Preview</span>
+              <span class="badge badge-lime" data-i18n="audio_badge">ElevenLabs Arabic Voice-Over</span>
               <h3 style="margin-top: 14px;" data-i18n="audio_title">NOVA Brand Narration</h3>
-              <p class="audio-desc" style="margin-top: 8px;" data-i18n="audio_desc">Press play to hear our commercial voice-over and ambient soundscape mixed in stereo.</p>
+              <p class="audio-desc" style="margin-top: 8px;" data-i18n="audio_desc">Press play to hear our official Arabic commercial voice-over narration.</p>
               <div class="audio-visual" aria-hidden="true">
                 <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
                 <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
@@ -431,7 +437,7 @@
 
             <div class="custom-audio-controls">
               <audio id="nova-audio-player" preload="metadata">
-                <source src="assets/audio/nova-audio-preview.mp3" type="audio/mpeg">
+                <source src="assets/audio/nova-arabic-vo.mp3" type="audio/mpeg">
                 Your browser does not support HTML5 audio playback.
               </audio>
               <div class="audio-controls-row">
@@ -570,6 +576,7 @@
     </div>
   </footer>
 
+  <script src="js/utils.js"></script>
   <script src="js/translations.js"></script>
   <script src="js/language.js"></script>
   <script src="js/products.js"></script>

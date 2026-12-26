@@ -1,5 +1,10 @@
 /* ==========================================================================
    NOVA STORE — Language Dropdown & RTL/LTR Persistence Module
+   --------------------------------------------------------------------------
+   - Persists active language ('en' or 'ar') in `localStorage` (`nova_store_lang`).
+   - Updates `<html lang="..." dir="ltr|rtl">`, translates `[data-i18n]`
+     elements from `window.NOVA_TRANSLATIONS`, and dispatches `nova:langchange`
+     so dynamic modules (products, cart, media player) re-render immediately.
    ========================================================================== */
 
 window.NovaLang = (function () {

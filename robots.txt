@@ -1,0 +1,9 @@
+# NOVA STORE — Robots Configuration
+# Update the Sitemap URL below to your actual production domain before deployment.
+
+User-agent: *
+Allow: /
+Disallow: /pages/signin.html
+Disallow: /pages/signup.html
+
+Sitemap: https://novastore.example.com/sitemap.xml

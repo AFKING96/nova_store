@@ -1,5 +1,9 @@
 /* ==========================================================================
    NOVA STORE — Contact Form Validation (Frontend Demo)
+   --------------------------------------------------------------------------
+   - Validates Full Name, Email, Subject, and Message on `pages/contact.html`.
+   - Displays localized inline validation errors and a demonstration success
+     notice. No email or backend request is sent (see docs/FEATURES_AND_LIMITATIONS.md).
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {

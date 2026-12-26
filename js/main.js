@@ -1,5 +1,13 @@
 /* ==========================================================================
    NOVA STORE — Main Shared Initialization, Scroll Motion & Media Players
+   --------------------------------------------------------------------------
+   Coordinates page-wide UI behavior on DOMContentLoaded:
+   1. Language & RTL initialization (NovaLang)
+   2. Mobile navigation drawer & scroll-sticky glass navbar
+   3. IntersectionObserver scroll-reveal & animated counters
+   4. Synchronized Promotional Video (#nova-promo-video) + ElevenLabs Arabic
+      Voice-Over (#nova-promo-vo) with non-overlapping audio controls
+   5. Standalone audio player (#nova-audio-player) & Newsletter form
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -115,21 +123,120 @@ document.addEventListener('DOMContentLoaded', () => {
     statNums.forEach((el) => statObserver.observe(el));
   }
 
-  // 9. Cinematic Video Play Overlay (Homepage)
+  // 9. Synchronized Promotional Video + Arabic Voice-Over Player (Homepage)
   const promoVideo = document.getElementById('nova-promo-video');
+  const promoVO = document.getElementById('nova-promo-vo');
   const videoOverlay = document.getElementById('video-play-overlay');
   const videoTrigger = document.getElementById('video-play-trigger');
+  const videoPlayBtn = document.getElementById('video-ctrl-play');
+  const videoMuteBtn = document.getElementById('video-ctrl-mute');
+  const videoSeekRange = document.getElementById('video-seek-range');
+  const videoCurTime = document.getElementById('video-current-time');
+  const videoDurTime = document.getElementById('video-duration-time');
+  const standaloneAudio = document.getElementById('nova-audio-player');
+
+  const formatMediaTime = (sec) => {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
   if (promoVideo && videoOverlay && videoTrigger) {
-    videoTrigger.addEventListener('click', () => {
-      promoVideo.play().catch(() => {});
+    const playSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const pauseSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    const volSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    const muteSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+    // Keep native video audio muted so only the synchronized ElevenLabs Arabic voice-over plays
+    promoVideo.muted = true;
+
+    const toggleVideoPlayback = () => {
+      if (promoVideo.paused) {
+        if (standaloneAudio && !standaloneAudio.paused) {
+          standaloneAudio.pause();
+        }
+        promoVideo.muted = true;
+        if (promoVO) {
+          const targetTime = promoVideo.currentTime || 0;
+          if (!isFinite(promoVO.duration) || targetTime < promoVO.duration) {
+            promoVO.currentTime = targetTime;
+            promoVO.play().catch(() => {});
+          }
+        }
+        promoVideo.play().catch(() => {});
+      } else {
+        promoVideo.pause();
+      }
+    };
+
+    videoTrigger.addEventListener('click', toggleVideoPlayback);
+    if (videoPlayBtn) videoPlayBtn.addEventListener('click', toggleVideoPlayback);
+    promoVideo.addEventListener('click', toggleVideoPlayback);
+
+    promoVideo.addEventListener('play', () => {
+      videoOverlay.classList.add('is-hidden');
+      if (videoPlayBtn) videoPlayBtn.innerHTML = pauseSvg;
     });
-    promoVideo.addEventListener('play', () => videoOverlay.classList.add('is-hidden'));
-    promoVideo.addEventListener('ended', () => videoOverlay.classList.remove('is-hidden'));
+
     promoVideo.addEventListener('pause', () => {
+      if (promoVO && !promoVO.paused) promoVO.pause();
+      if (videoPlayBtn) videoPlayBtn.innerHTML = playSvg;
       if (promoVideo.currentTime === 0 || promoVideo.ended) {
         videoOverlay.classList.remove('is-hidden');
       }
     });
+
+    promoVideo.addEventListener('ended', () => {
+      if (promoVO) {
+        promoVO.pause();
+        promoVO.currentTime = 0;
+      }
+      videoOverlay.classList.remove('is-hidden');
+      if (videoPlayBtn) videoPlayBtn.innerHTML = playSvg;
+    });
+
+    promoVideo.addEventListener('loadedmetadata', () => {
+      if (videoDurTime) videoDurTime.textContent = formatMediaTime(promoVideo.duration);
+    });
+
+    promoVideo.addEventListener('timeupdate', () => {
+      if (videoCurTime) videoCurTime.textContent = formatMediaTime(promoVideo.currentTime);
+      if (videoSeekRange && isFinite(promoVideo.duration) && promoVideo.duration > 0) {
+        videoSeekRange.value = String((promoVideo.currentTime / promoVideo.duration) * 100);
+      }
+      if (promoVO && !promoVideo.paused && isFinite(promoVO.duration)) {
+        if (promoVideo.currentTime >= promoVO.duration) {
+          if (!promoVO.paused) promoVO.pause();
+        } else if (Math.abs(promoVO.currentTime - promoVideo.currentTime) > 0.35) {
+          promoVO.currentTime = promoVideo.currentTime;
+        }
+      }
+    });
+
+    if (videoSeekRange) {
+      videoSeekRange.addEventListener('input', () => {
+        if (!isFinite(promoVideo.duration) || promoVideo.duration <= 0) return;
+        const nextTime = (Number(videoSeekRange.value) / 100) * promoVideo.duration;
+        promoVideo.currentTime = nextTime;
+        if (promoVO) {
+          if (!isFinite(promoVO.duration) || nextTime < promoVO.duration) {
+            promoVO.currentTime = nextTime;
+            if (!promoVideo.paused && promoVO.paused) promoVO.play().catch(() => {});
+          } else {
+            promoVO.pause();
+          }
+        }
+      });
+    }
+
+    if (videoMuteBtn && promoVO) {
+      videoMuteBtn.addEventListener('click', () => {
+        promoVO.muted = !promoVO.muted;
+        promoVideo.muted = true;
+        videoMuteBtn.innerHTML = promoVO.muted ? muteSvg : volSvg;
+      });
+    }
   }
 
   // 10. Custom Functional Audio Player (Homepage)
@@ -169,6 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     playBtn.addEventListener('click', () => {
       if (audioEl.paused) {
+        if (promoVideo && !promoVideo.paused) {
+          promoVideo.pause();
+        }
         audioEl.play().catch(() => {});
       } else {
         audioEl.pause();

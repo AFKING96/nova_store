@@ -1,5 +1,12 @@
 /* ==========================================================================
-   NOVA STORE — Shopping Cart Module (LocalStorage + Premium Slide-Out Drawer)
+   NOVA STORE — Shopping Cart Module (LocalStorage + Slide-Out Drawer)
+   --------------------------------------------------------------------------
+   - Communicates with `window.NOVA_PRODUCTS` (js/products.js) by product `id`.
+   - Delegated click listener on `[data-add-to-cart]` adds items from any page
+     (homepage bestsellers, catalog cards, or product-details.html).
+   - Persists cart line items in `localStorage` under `nova_store_cart`,
+     calculates subtotal/total, updates navbar `.cart-badge`, and renders the
+     slide-out cart drawer. No real payment gateway is connected.
    ========================================================================== */
 
 window.NovaCart = (function () {

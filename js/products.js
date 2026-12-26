@@ -1,5 +1,21 @@
 /* ==========================================================================
-   NOVA STORE — Official Product Catalog, Hero Carousel, Wishlist & Details
+   NOVA STORE — Product Catalog, Hero Showcase, Wishlist & Product Details
+   --------------------------------------------------------------------------
+   1. Product Data Structure (`window.NOVA_PRODUCTS`):
+      Each entry defines id, localized names/categories/descriptions (en & ar),
+      price, rating, badge ('bestseller' | 'new' | 'hot' | null), specs[],
+      and `image` pointing to a transparent RGBA WebP in assets/images/products/.
+   2. Adding a New Product:
+      Append a new object to `window.NOVA_PRODUCTS` below. Catalog cards,
+      search, filtering, sorting, product-details.html?id=<id>, and Add to Cart
+      automatically pick up the new item with no extra file edits required.
+   3. Replacing Product Images:
+      Place the transparent WebP/PNG cutout in `assets/images/products/` and
+      update the product's `image` path below.
+   4. Hero Showcase (`initHeroCarousel`):
+      Displays one dominant product with crossfade transitions, Prev/Next
+      arrows, unboxed thumbnail selector (#hero-thumb-strip), and subtle
+      3D pointer-tracking tilt (disabled under prefers-reduced-motion).
    ========================================================================== */
 
 window.NOVA_PRODUCTS = [
@@ -11,7 +27,7 @@ window.NOVA_PRODUCTS = [
     category: 'mice',
     cat_en: 'Wireless Productivity Mouse',
     cat_ar: 'فأرة إنتاجية لاسلكية',
-    image: 'public/images/products/mx-master-4-graphite-top-angle-gallery-1.webp',
+    image: 'assets/images/products/mx-master-4-graphite-top-angle-gallery-1.webp',
     manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-master-4.910-007558',
     desc_en: 'Wireless Productivity Mouse',
     desc_ar: 'فأرة إنتاجية لاسلكية متطورة بلون جرافيت لتعدد الأجهزة.',
@@ -36,7 +52,7 @@ window.NOVA_PRODUCTS = [
     category: 'keyboards',
     cat_en: 'Wireless Gaming Keyboard',
     cat_ar: 'لوحة مفاتيح ألعاب لاسلكية',
-    image: 'public/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp',
+    image: 'assets/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp',
     manufacturerUrl: 'https://www.logitechg.com/en-us/shop/p/pro-x-tkl-wireless-keyboard',
     desc_en: 'Wireless Gaming Keyboard',
     desc_ar: 'لوحة مفاتيح ألعاب ميكانيكية لاسلكية بتقنية LIGHTSPEED.',
@@ -61,7 +77,7 @@ window.NOVA_PRODUCTS = [
     category: 'keyboards',
     cat_en: 'Wireless TKL Keyboard',
     cat_ar: 'لوحة مفاتيح لاسلكية TKL',
-    image: 'public/images/products/g515-keyboard-white-gallery-2-us.webp',
+    image: 'assets/images/products/g515-keyboard-white-gallery-2-us.webp',
     manufacturerUrl: 'https://www.logitechg.com/en-us/shop/p/g515-tkl-wireless-keyboard.920-012538',
     desc_en: 'Wireless TKL Keyboard',
     desc_ar: 'لوحة مفاتيح لاسلكية منخفضة الارتفاع بلون أبيض.',
@@ -86,7 +102,7 @@ window.NOVA_PRODUCTS = [
     category: 'mice',
     cat_en: 'Wireless Trackball Mouse',
     cat_ar: 'فأرة كرة تتبع لاسلكية',
-    image: 'public/images/products/mx-ergo-s-graphite-gallery-1.webp',
+    image: 'assets/images/products/mx-ergo-s-graphite-gallery-1.webp',
     manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-ergo-s-wireless-trackball-mouse.910-007260',
     desc_en: 'Wireless Trackball Mouse',
     desc_ar: 'فأرة كرة تتبع لاسلكية مريحة للتحكم الدقيق بالإبهام.',
@@ -111,7 +127,7 @@ window.NOVA_PRODUCTS = [
     category: 'mice',
     cat_en: 'Vertical Ergonomic Mouse',
     cat_ar: 'فأرة عمودية مريحة',
-    image: 'public/images/products/mx-vertical-gallery-04.webp',
+    image: 'assets/images/products/mx-vertical-gallery-04.webp',
     manufacturerUrl: 'https://www.logitech.com/en-us/shop/p/mx-vertical-ergonomic-mouse.910-005447',
     desc_en: 'Vertical Ergonomic Mouse',
     desc_ar: 'فأرة عمودية لاسلكية مريحة تدعم وضعية اليد الطبيعية.',
@@ -136,7 +152,7 @@ window.NOVA_PRODUCTS = [
     category: 'headphones',
     cat_en: 'Wireless Headphones',
     cat_ar: 'سماعات رأس لاسلكية',
-    image: 'public/images/products/black-01-studiopro.jpg.large.2x.webp',
+    image: 'assets/images/products/black-01-studiopro.jpg.large.2x.webp',
     manufacturerUrl: 'https://www.beatsbydre.com/headphones/studio-pro-wireless',
     desc_en: 'Wireless ANC Headphones',
     desc_ar: 'سماعات رأس لاسلكية فوق الأذن مع عزل الضوضاء النشط.',
@@ -161,7 +177,7 @@ window.NOVA_PRODUCTS = [
     category: 'earbuds',
     cat_en: 'High-Performance Earbuds',
     cat_ar: 'سماعات أذن عالية الأداء',
-    image: 'public/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp',
+    image: 'assets/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp',
     manufacturerUrl: 'https://www.beatsbydre.com/earbuds/powerbeats-pro-2.',
     desc_en: 'High-Performance Earbuds',
     desc_ar: 'سماعات أذن رياضية لاسلكية عالية الأداء بلون رملي فاتح.',
@@ -186,7 +202,7 @@ window.NOVA_PRODUCTS = [
     category: 'smartwatches',
     cat_en: 'Smartwatch',
     cat_ar: 'ساعة ذكية',
-    image: 'public/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp',
+    image: 'assets/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp',
     manufacturerUrl: 'https://www.apple.com/eg/apple-watch-se-3/specs/',
     desc_en: 'Essential Smart Watch',
     desc_ar: 'ساعة Apple الذكية الأساسية لتتبع اللياقة والتواصل اليومي.',
@@ -318,95 +334,32 @@ window.NovaProducts = (function () {
     const shopCta = document.getElementById('hero-shop-cta');
     const prevBtn = document.getElementById('hero-prev');
     const nextBtn = document.getElementById('hero-next');
-    const dotsWrap = document.getElementById('hero-dots');
-    const miniRail = document.getElementById('hero-mini-rail');
-    if (!imgEl || !dotsWrap) return;
+    const thumbStrip = document.getElementById('hero-thumb-strip');
+    const stageFrame = document.getElementById('hero-stage-frame');
+    const stageEl = document.getElementById('hero-stage');
+    const spotlightEl = document.getElementById('hero-spotlight');
+    if (!imgEl) return;
 
     const heroIds = [6, 8, 7, 1, 2];
     const slides = heroIds.map((id) => window.NOVA_PRODUCTS.find((p) => p.id === id)).filter(Boolean);
     let activeIdx = 0;
-    let orbitPaused = false;
-    let orbitPhase = 0;
-    let lastTs = null;
-    let rafId = null;
 
-    const stageWrap = imgEl.closest('.hero-stage-wrap');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function renderDots() {
-      dotsWrap.innerHTML = slides
-        .map(
-          (p, i) =>
-            `<button type="button" class="carousel-dot ${i === activeIdx ? 'active' : ''}" data-hero-dot="${i}" aria-label="${p.name_en}"></button>`
-        )
-        .join('');
-    }
-
-    function positionOrbitItems() {
-      if (!miniRail || !stageWrap) return;
-      const items = miniRail.querySelectorAll('.hero-orbit-item');
-      const rect = stageWrap.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      // Match SVG ellipse (cx=350/680, cy=215/390, rx=285/680, ry=92/390, rot=-16deg)
-      const cx = rect.width * (350 / 680);
-      const cy = rect.height * (215 / 390);
-      const rx = rect.width * (285 / 680);
-      const ry = rect.height * (92 / 390);
-      const rot = (-16 * Math.PI) / 180;
-      const cosR = Math.cos(rot);
-      const sinR = Math.sin(rot);
-
-      items.forEach((item, idx) => {
-        const theta = orbitPhase + (idx * Math.PI * 2) / items.length;
-        const x0 = rx * Math.cos(theta);
-        const y0 = ry * Math.sin(theta);
-
-        const x = cx + x0 * cosR - y0 * sinR;
-        const y = cy + x0 * sinR + y0 * cosR;
-
-        // Depth cue: front half (sin(theta) > 0) appears larger & in front of main product
-        const depth = Math.sin(theta);
-        const scale = 0.72 + (depth + 1) * 0.22; // 0.72 -> 1.16
-        const opacity = 0.64 + (depth + 1) * 0.18; // 0.64 -> 1.0
-        const z = depth >= 0 ? 3 : 1;
-
-        const halfW = item.offsetWidth / 2;
-        const halfH = item.offsetHeight / 2;
-        item.style.zIndex = String(z);
-        item.style.opacity = opacity.toFixed(2);
-        item.style.transform = `translate3d(${(x - halfW).toFixed(1)}px, ${(y - halfH).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      });
-    }
-
-    function tickOrbit(ts) {
-      if (lastTs === null) lastTs = ts;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-      if (!orbitPaused) {
-        orbitPhase += dt * 0.42; // smooth, unhurried orbital speed
-        positionOrbitItems();
-      }
-      rafId = requestAnimationFrame(tickOrbit);
-    }
-
-    function renderMiniRail() {
-      if (!miniRail) return;
-      const upcoming = [1, 2, 3, 4].map((offset) => {
-        const idx = (activeIdx + offset) % slides.length;
-        return { idx, product: slides[idx] };
-      });
-      miniRail.innerHTML = upcoming
-        .map(({ idx, product }) => {
-          const label = getLang() === 'ar' ? product.name_ar : product.name_en;
+    function renderThumbStrip() {
+      if (!thumbStrip) return;
+      const lang = getLang();
+      thumbStrip.innerHTML = slides
+        .map((product, idx) => {
+          const label = lang === 'ar' ? product.name_ar : product.name_en;
+          const activeClass = idx === activeIdx ? 'is-active' : '';
           return `
-            <button type="button" class="hero-orbit-item" data-hero-dot="${idx}" aria-label="${label}" title="${label}">
-              <img src="${BASE_PATH}${product.image}" alt="${label}" width="82" height="82">
+            <button type="button" class="hero-thumb-btn ${activeClass}" data-hero-thumb="${idx}" aria-label="${label}" aria-pressed="${idx === activeIdx ? 'true' : 'false'}" title="${label}">
+              <img src="${BASE_PATH}${product.image}" alt="${label}" width="56" height="56">
             </button>
           `;
         })
         .join('');
-      positionOrbitItems();
     }
 
     function showSlide(nextIdx, animate = true) {
@@ -422,8 +375,7 @@ window.NovaProducts = (function () {
         if (priceEl) priceEl.textContent = formatProductPrice(p.price);
         if (ratingEl) ratingEl.textContent = `${p.rating.toFixed(1)} (${p.reviewsLabel} Reviews)`;
         if (shopCta) shopCta.href = `${BASE_PATH}pages/product-details.html?id=${p.id}`;
-        renderDots();
-        renderMiniRail();
+        renderThumbStrip();
         imgEl.classList.remove('is-switching');
       };
 
@@ -438,30 +390,35 @@ window.NovaProducts = (function () {
     if (prevBtn) prevBtn.addEventListener('click', () => showSlide(activeIdx - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => showSlide(activeIdx + 1));
 
-    dotsWrap.addEventListener('click', (e) => {
-      const dot = e.target.closest('[data-hero-dot]');
-      if (dot) showSlide(parseInt(dot.getAttribute('data-hero-dot'), 10));
-    });
-
-    if (miniRail) {
-      miniRail.addEventListener('click', (e) => {
-        const tile = e.target.closest('[data-hero-dot]');
-        if (tile) showSlide(parseInt(tile.getAttribute('data-hero-dot'), 10));
+    if (thumbStrip) {
+      thumbStrip.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hero-thumb]');
+        if (btn) showSlide(parseInt(btn.getAttribute('data-hero-thumb'), 10));
       });
     }
 
-    if (stageWrap) {
-      stageWrap.addEventListener('mouseenter', () => { orbitPaused = true; });
-      stageWrap.addEventListener('mouseleave', () => { orbitPaused = false; });
+    if (stageFrame && stageEl && !prefersReducedMotion) {
+      stageFrame.addEventListener('pointermove', (e) => {
+        const rect = stageFrame.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 .. 1
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1 .. 1
+        const rotY = nx * 5.5;
+        const rotX = -ny * 4.5;
+        stageEl.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        if (spotlightEl) {
+          spotlightEl.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10).toFixed(1)}px, 0)`;
+        }
+      });
+
+      stageFrame.addEventListener('pointerleave', () => {
+        stageEl.style.transform = '';
+        if (spotlightEl) spotlightEl.style.transform = '';
+      });
     }
 
-    window.addEventListener('resize', positionOrbitItems);
     document.addEventListener('nova:langchange', () => showSlide(activeIdx, false));
     showSlide(0, false);
-
-    if (!prefersReducedMotion && !rafId) {
-      rafId = requestAnimationFrame(tickOrbit);
-    }
   }
 
   function renderFeatured() {

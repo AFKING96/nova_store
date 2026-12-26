@@ -6,10 +6,9 @@
   <title>About Us — NOVA STORE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -72,41 +71,39 @@
   </nav>
 
   <main>
-    <!-- Editorial Hero Banner -->
-    <section class="page-banner">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html" data-i18n="nav_home">Home</a>
-          <span aria-hidden="true">/</span>
-          <span data-i18n="nav_about">About Us</span>
-        </nav>
-        <h1 data-i18n="about_banner_title">About NOVA STORE</h1>
-        <p data-i18n="about_banner_desc">We curate precision technology and modern workspace essentials built for clarity, comfort, and lasting performance.</p>
-      </div>
-    </section>
-
-    <!-- Brand Story Split -->
-    <section class="section">
-      <div class="container about-split">
-        <div data-reveal>
+    <!-- Full-Width Editorial About Hero -->
+    <section class="about-hero">
+      <div class="about-hero-bg" aria-hidden="true"></div>
+      <div class="container about-hero-grid">
+        <div class="about-hero-copy">
           <span class="eyebrow" data-i18n="about_story_eyebrow">Our Story</span>
-          <h2 class="section-title" data-i18n="about_story_title">Simplicity meets modern engineering</h2>
-          <p style="margin-top: 16px; color: var(--color-text-muted); line-height: 1.75;" data-i18n="about_story_p1">
-            NOVA STORE was created with a clear focus: bringing together flagship audio, precision input devices, and intelligent wearables without unnecessary clutter.
+          <h1 class="about-hero-title">
+            <span data-i18n="about_story_title_prefix">Simplicity Meets Modern</span>
+            <span class="text-accent" data-i18n="about_story_title_accent">Engineering</span>
+          </h1>
+          <p class="about-hero-p" data-i18n="about_story_p1">
+            Founded as a forward-thinking technology retail concept, NOVA STORE was born from a simple frustration: everyday tech accessories were either overly cluttered or compromised on build quality.
           </p>
-          <p style="margin-top: 14px; color: var(--color-text-muted); line-height: 1.75;" data-i18n="about_story_p2">
-            Every product in our catalog is selected from trusted engineering leaders—combining tactile craftsmanship, wireless freedom, and clean industrial design.
+          <p class="about-hero-p" data-i18n="about_story_p2">
+            We focus on clean silhouettes, durable materials, balanced acoustics, and intuitive wireless experiences — so every device on your desk feels intentional.
           </p>
-          <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <div class="about-hero-actions">
             <a href="products.html" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               <span data-i18n="hero_cta_shop">Shop Now</span>
               <span aria-hidden="true">→</span>
             </a>
             <a href="contact.html" class="btn btn-outline" data-i18n="nav_contact">Contact Us</a>
           </div>
         </div>
-        <div class="about-image" data-reveal>
-          <img src="../assets/images/about-studio.jpg" width="1280" height="800" loading="lazy" alt="Minimalist NOVA STORE workspace with headphones, keyboard, and smartwatch">
+
+        <div class="about-hero-stage" aria-label="NOVA STORE flagship product lineup">
+          <div class="about-hero-halo" aria-hidden="true"></div>
+          <img class="about-prod about-prod-keyboard" src="../assets/images/products/gallery-2-pro-x-tkl-black-lightspeed-gaming-keyboard.png.webp" width="520" height="320" alt="Logitech G PRO X TKL Wireless Gaming Keyboard">
+          <img class="about-prod about-prod-watch" src="../assets/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" width="220" height="260" alt="Apple Watch SE 3">
+          <img class="about-prod about-prod-headphones" src="../assets/images/products/black-01-studiopro.jpg.large.2x.webp" width="420" height="420" alt="Beats Studio Pro Wireless Headphones">
+          <img class="about-prod about-prod-earbuds" src="../assets/images/products/pc-pbpro2-quick-sand-p01-wired-badge.jpg.large.2x.webp" width="240" height="240" alt="Beats Powerbeats Pro 2 Wireless Earbuds">
+          <img class="about-prod about-prod-mouse" src="../assets/images/products/mx-master-4-graphite-top-angle-gallery-1.webp" width="220" height="220" alt="Logitech MX Master 4 Wireless Mouse">
         </div>
       </div>
     </section>
@@ -232,16 +229,16 @@
           </div>
           <div class="promo-collage">
             <div class="promo-collage-item">
-              <img src="../public/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Beats Studio Pro" width="140" height="140" loading="lazy">
+              <img src="../assets/images/products/black-01-studiopro.jpg.large.2x.webp" alt="Beats Studio Pro" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="../public/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Apple Watch SE 3" width="140" height="140" loading="lazy">
+              <img src="../assets/images/products/contrast_se3__b0hg2fh52ily_large_2x.webp" alt="Apple Watch SE 3" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="../public/images/products/mx-master-4-graphite-top-angle-gallery-1.webp" alt="Logitech MX Master 4" width="140" height="140" loading="lazy">
+              <img src="../assets/images/products/mx-master-4-graphite-top-angle-gallery-1.webp" alt="Logitech MX Master 4" width="140" height="140" loading="lazy">
             </div>
             <div class="promo-collage-item">
-              <img src="../public/images/products/g515-keyboard-white-gallery-2-us.webp" alt="Logitech G515 LIGHTSPEED" width="140" height="140" loading="lazy">
+              <img src="../assets/images/products/g515-keyboard-white-gallery-2-us.webp" alt="Logitech G515 LIGHTSPEED" width="140" height="140" loading="lazy">
             </div>
           </div>
         </div>
@@ -303,6 +300,7 @@
     </div>
   </footer>
 
+  <script src="../js/utils.js"></script>
   <script src="../js/translations.js"></script>
   <script src="../js/language.js"></script>
   <script src="../js/products.js"></script>

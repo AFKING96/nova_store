@@ -1,6 +1,10 @@
 /* ==========================================================================
    NOVA STORE — Demo Authentication Module (LocalStorage Only)
-   NOTE: Academic demonstration only. NOT secure for production use.
+   --------------------------------------------------------------------------
+   - Validates Sign In & Sign Up forms and stores demo accounts/sessions
+     in `localStorage` (`nova_store_users`, `nova_store_session`).
+   - Updates the navbar `[data-auth-slot]` when a demo user is signed in.
+   - SECURITY NOTE: Frontend demonstration only. NOT secure for production.
    ========================================================================== */
 
 window.NovaAuth = (function () {
